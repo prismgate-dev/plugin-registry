@@ -27,7 +27,7 @@ const VERSION_ARG_PATTERN = /^[A-Za-z0-9._:/-]{1,40}$/;
 const PACKAGE_NAME_PATTERN = /^(?:@[a-z0-9][a-z0-9._-]{0,63}\/)?[A-Za-z0-9][A-Za-z0-9._-]{0,100}$/;
 
 const ALLOWED_CAPABILITIES = ['text', 'image', 'video', 'music', 'speech', 'audio', 'web', 'build'];
-const ALLOWED_PLUGIN_TYPES = new Set(['provider', 'theme', 'workbench', 'middleware']);
+const ALLOWED_PLUGIN_KINDS = new Set(['provider', 'theme', 'middleware', 'panel']);
 const INSTALL_MANAGERS = new Set(['pip', 'npm', 'uv']);
 const REGISTRY_TYPES = new Set(['pypi', 'npm']);
 
@@ -178,6 +178,18 @@ function validatePermissions(raw) {
 
 function isSafePackageName(raw) {
   return typeof raw === 'string' && !raw.includes('..') && PACKAGE_NAME_PATTERN.test(raw);
+}
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** Host / SDK use pluginKind; older manifests may still declare pluginType. */
+function resolvePluginKind(manifest) {
+  const fromKind = typeof manifest?.pluginKind === 'string' ? manifest.pluginKind.trim() : '';
+  const fromType = typeof manifest?.pluginType === 'string' ? manifest.pluginType.trim() : '';
+  const raw = fromKind || fromType || 'provider';
+  return ALLOWED_PLUGIN_KINDS.has(raw) ? raw : 'provider';
 }
 
 function validatePrerequisites(raw) {
@@ -616,13 +628,13 @@ async function inspectRepository(repo, tier) {
     throw new Error(`Invalid pkg.prismGate.manifest in ${fullName}`);
   }
 
-  const rawPluginType = typeof manifest.pluginType === 'string' ? manifest.pluginType.trim() : 'provider';
-  const pluginType = ALLOWED_PLUGIN_TYPES.has(rawPluginType) ? rawPluginType : 'provider';
+  const pluginKind = resolvePluginKind(manifest);
+  const pluginType = pluginKind;
 
   const capabilities = Array.isArray(manifest.capabilities)
     ? Array.from(new Set(manifest.capabilities.filter((c) => typeof c === 'string' && ALLOWED_CAPABILITIES.includes(c))))
     : [];
-  if (pluginType === 'provider' && capabilities.length === 0) {
+  if (pluginKind === 'provider' && capabilities.length === 0) {
     throw new Error(`Provider plugin ${fullName} has no valid capabilities`);
   }
 
@@ -686,6 +698,7 @@ async function inspectRepository(repo, tier) {
     version,
     packageName: typeof pkg.name === 'string' ? pkg.name : fullName,
     pluginType,
+    pluginKind,
     tier,
     kind: 'git',
     spec: `https://github.com/${fullName}#${commit}`,
@@ -701,6 +714,11 @@ async function inspectRepository(repo, tier) {
       : {}),
     summary: String(summary).slice(0, 400),
     ...(capabilities.length ? { capabilities } : {}),
+    ...(pluginKind === 'theme' && isPlainObject(manifest.theme) ? { theme: manifest.theme } : {}),
+    ...(pluginKind === 'panel' && isPlainObject(manifest.panel) ? { panel: manifest.panel } : {}),
+    ...(pluginKind === 'middleware' && isPlainObject(manifest.middleware)
+      ? { middleware: manifest.middleware }
+      : {}),
     ...(typeof manifest.accountDriver === 'string' ? { accountDriver: manifest.accountDriver } : {}),
     ...(typeof pkg.license === 'string' && pkg.license.trim() ? { license: pkg.license.trim().slice(0, 64) } : {}),
     ...(typeof manifest.riskNote === 'string' && manifest.riskNote.trim()
@@ -749,7 +767,7 @@ function renderIndexHtml(registry, sigObj, pubKeyFingerprint) {
         (p) => `<tr>
           <td><div class="plugin-cell">${
             p.icon ? `<img class="icon" src="${escapeHtml(p.icon)}" alt="" width="24" height="24">` : ''
-          }<div><strong>${escapeHtml(p.name)}</strong><div class="muted">${escapeHtml(p.id)} · ${escapeHtml(p.pluginType)}</div></div></div></td>
+          }<div><strong>${escapeHtml(p.name)}</strong><div class="muted">${escapeHtml(p.id)} · ${escapeHtml(p.pluginKind || p.pluginType)}</div></div></div></td>
           <td><code>v${escapeHtml(p.version)}</code></td>
           <td>${(p.capabilities || []).map((c) => `<span class="cap">${escapeHtml(c)}</span>`).join(' ')}</td>
           <td>${badge(p.security?.level)}${
