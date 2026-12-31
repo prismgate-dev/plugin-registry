@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2026-12-31T17:11:35.315Z",
+  "generatedAt": "2026-12-31T17:30:26.618Z",
   "official": [
     {
       "id": "aistudio",
@@ -9,6 +9,7 @@
       "version": "1.0.0",
       "packageName": "@prismgate/plugin-aistudio",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-aistudio#a5c7377846ab93b4207de3df659a558f4b7bfcf6",
@@ -89,6 +90,7 @@
       "version": "1.0.2",
       "packageName": "@prismgate/plugin-colab",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#859a647362b303ca11bdd0c0c06e73fdfa259fe1",
@@ -175,6 +177,7 @@
       "version": "1.0.0",
       "packageName": "@prismgate/plugin-flow",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#9b0db472a289f1d2bf4e3dac11c1cebeb693c655",
@@ -224,6 +227,7 @@
       "version": "1.0.1",
       "packageName": "@prismgate/plugin-flowmusic",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic#086b7ec0b8767b357e13a601538806da47de7cc0",
@@ -278,6 +282,7 @@
       "version": "1.0.1",
       "packageName": "@prismgate/plugin-gemini",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-gemini#a0d77600a5b613093e8b1954ea350d799954115f",
@@ -329,6 +334,7 @@
       "version": "1.0.0",
       "packageName": "@prismgate/plugin-grok",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok#3889eed3a03ea549a14bff5a2fb14540c0bae21f",
@@ -385,6 +391,7 @@
       "version": "1.0.3",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#6b0140073a84335f52c39ae76947e3969a522ccf",
@@ -436,6 +443,7 @@
       "version": "1.0.0",
       "packageName": "@prismgate/plugin-vids",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
       "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#e79a877c6d0e16d23e2442aea459e134c5fb3ca8",
@@ -496,6 +504,7 @@
       "version": "2.0.1",
       "packageName": "@prismgate-community/prismgate-plugin-autodl",
       "pluginType": "provider",
+      "pluginKind": "provider",
       "tier": "community",
       "kind": "git",
       "spec": "https://github.com/chinbor/prismgate-plugin-autodl#1f2aed52a5c87910ad5b8b6322004b0aa4dec94c",
@@ -563,12 +572,239 @@
         "level": "pass",
         "findings": []
       }
+    },
+    {
+      "id": "quota-radar",
+      "name": "Quota Radar",
+      "version": "1.0.0",
+      "packageName": "prismgate-plugin-quota-radar",
+      "pluginType": "panel",
+      "pluginKind": "panel",
+      "tier": "community",
+      "kind": "git",
+      "spec": "https://github.com/chinbor/prismgate-plugin-quota-radar#2755647a333910e58f89dbe40d573c81ae3eb044",
+      "repository": "https://github.com/chinbor/prismgate-plugin-quota-radar",
+      "fullName": "chinbor/prismgate-plugin-quota-radar",
+      "defaultBranch": "main",
+      "commit": "2755647a333910e58f89dbe40d573c81ae3eb044",
+      "bundleSha256": "9f467070fafe427e94d80721f84ff4fe57bf4da552991be7e2196d9891a53bf9",
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "icon.svg",
+        "index.mjs",
+        "package.json",
+        "prism-plugin.json"
+      ],
+      "family": "面板扩展",
+      "summary": "工作台动态配额雷达：实时统计卡、巡检表格，动作写入私有存储后刷新。",
+      "panel": {
+        "label": "配额雷达",
+        "group": "workspace",
+        "order": 20,
+        "refreshable": true,
+        "schema": {
+          "title": "配额雷达",
+          "subtitle": "动态面板，由 panelQuery 实时生成。",
+          "blocks": [
+            {
+              "type": "notice",
+              "tone": "info",
+              "text": "打开面板后将拉取实时统计。点击巡检按钮会写入本插件私有存储。"
+            },
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "label": "状态",
+                  "value": "就绪",
+                  "hint": "等待首次查询"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "license": "MIT",
+      "minHostVersion": "0.1.0",
+      "permissions": {
+        "network": [],
+        "cli": [],
+        "browser": false,
+        "filesystem": "plugin-data"
+      },
+      "author": "chinbor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMxNjE2MWUiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMiIgc3Ryb2tlPSIjN2FhMmY3IiBzdHJva2Utd2lkdGg9IjIuNCIvPgogIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjYuNSIgc3Ryb2tlPSIjN2RjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMjQgMjRsOC03IiBzdHJva2U9IiM5ZWNlNmEiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxLjgiIGZpbGw9IiNjMGNhZjUiLz4KPC9zdmc+",
+      "recentChangelog": "## 1.0.0\n\n- 初始版本：工作台动态配额雷达面板。",
+      "stars": 0,
+      "updatedAt": "2026-12-31T17:22:53Z",
+      "security": {
+        "level": "pass",
+        "findings": []
+      }
+    },
+    {
+      "id": "tokyo-night-studio",
+      "name": "Tokyo Night Studio",
+      "version": "1.0.0",
+      "packageName": "prismgate-plugin-tokyo-night-studio",
+      "pluginType": "theme",
+      "pluginKind": "theme",
+      "tier": "community",
+      "kind": "git",
+      "spec": "https://github.com/chinbor/prismgate-plugin-tokyo-night-studio#f587d2828503680cdbdbead11c679f166bf4c6a5",
+      "repository": "https://github.com/chinbor/prismgate-plugin-tokyo-night-studio",
+      "fullName": "chinbor/prismgate-plugin-tokyo-night-studio",
+      "defaultBranch": "main",
+      "commit": "f587d2828503680cdbdbead11c679f166bf4c6a5",
+      "bundleSha256": "4a2ac28a34fc05d87b3cf0a30e69754120f79d9c0679c2308f7f01f8ff104843",
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "icon.svg",
+        "package.json",
+        "prism-plugin.json"
+      ],
+      "family": "主题扩展",
+      "summary": "低眩光东京夜色双模式主题，完整覆盖 --prism-* Token，适合长时间盯屏。",
+      "theme": {
+        "id": "tokyo-night-studio",
+        "name": "东京夜航",
+        "mode": "dual",
+        "variants": {
+          "dark": {
+            "--prism-font-sans": "'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+            "--prism-font-mono": "'Cascadia Code', Consolas, 'JetBrains Mono', monospace",
+            "--prism-bg-base": "#1a1b26",
+            "--prism-bg-surface": "#16161e",
+            "--prism-bg-raised": "#1f2335",
+            "--prism-bg-hover": "#292e42",
+            "--prism-border": "rgba(192, 202, 245, 0.10)",
+            "--prism-border-strong": "rgba(192, 202, 245, 0.18)",
+            "--prism-text": "#c0caf5",
+            "--prism-text-soft": "#a9b1d6",
+            "--prism-text-muted": "#565f89",
+            "--prism-text-on-accent": "#1a1b26",
+            "--prism-accent": "#7aa2f7",
+            "--prism-accent-bright": "#89b4fa",
+            "--prism-accent-soft": "rgba(122, 162, 247, 0.16)",
+            "--prism-info": "#7dcfff",
+            "--prism-success": "#9ece6a",
+            "--prism-warning": "#e0af68",
+            "--prism-danger": "#f7768e",
+            "--prism-chart": "#bb9af7",
+            "--prism-tint-subtle": "rgba(192, 202, 245, 0.03)",
+            "--prism-tint": "rgba(192, 202, 245, 0.06)",
+            "--prism-tint-hover": "rgba(192, 202, 245, 0.10)",
+            "--prism-media-bg": "rgba(22, 22, 30, 0.72)",
+            "--prism-backdrop": "rgba(16, 16, 24, 0.72)",
+            "--prism-radius-control": "8px",
+            "--prism-radius-panel": "12px"
+          },
+          "light": {
+            "--prism-font-sans": "'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+            "--prism-font-mono": "'Cascadia Code', Consolas, 'JetBrains Mono', monospace",
+            "--prism-bg-base": "#d5d6db",
+            "--prism-bg-surface": "#e9e9ed",
+            "--prism-bg-raised": "#dcdee3",
+            "--prism-bg-hover": "#c4c8da",
+            "--prism-border": "rgba(52, 59, 88, 0.10)",
+            "--prism-border-strong": "rgba(52, 59, 88, 0.18)",
+            "--prism-text": "#343b58",
+            "--prism-text-soft": "#4c5473",
+            "--prism-text-muted": "#6c7394",
+            "--prism-text-on-accent": "#ffffff",
+            "--prism-accent": "#2e7de9",
+            "--prism-accent-bright": "#1a68d1",
+            "--prism-accent-soft": "rgba(46, 125, 233, 0.12)",
+            "--prism-info": "#007197",
+            "--prism-success": "#587539",
+            "--prism-warning": "#8c6c3e",
+            "--prism-danger": "#c64343",
+            "--prism-chart": "#7847bd",
+            "--prism-tint-subtle": "rgba(52, 59, 88, 0.03)",
+            "--prism-tint": "rgba(52, 59, 88, 0.06)",
+            "--prism-tint-hover": "rgba(52, 59, 88, 0.10)",
+            "--prism-media-bg": "rgba(52, 59, 88, 0.08)",
+            "--prism-backdrop": "rgba(52, 59, 88, 0.32)",
+            "--prism-radius-control": "8px",
+            "--prism-radius-panel": "12px"
+          }
+        }
+      },
+      "license": "MIT",
+      "minHostVersion": "0.1.0",
+      "author": "chinbor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMxYTFiMjYiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjE4IiByPSI3IiBmaWxsPSIjN2FhMmY3Ii8+CiAgPHBhdGggZD0iTTEwIDM0YzQtOCAxMC0xMiAxNi0xMiA1IDAgOSAzIDEyIDgiIHN0cm9rZT0iI2JiOWFmNyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjEuNCIgZmlsbD0iI2MwY2FmNSIvPgogIDxjaXJjbGUgY3g9IjIxIiBjeT0iMTMiIHI9IjEiIGZpbGw9IiM3ZGNmZmYiLz4KPC9zdmc+",
+      "recentChangelog": "## 1.0.0\n\n- 初始版本：提供 Tokyo Night Studio 双模式完整 `--prism-*` Token。",
+      "stars": 0,
+      "updatedAt": "2026-12-31T17:22:29Z",
+      "security": {
+        "level": "pass",
+        "findings": []
+      }
+    },
+    {
+      "id": "webhook-alerts",
+      "name": "Webhook Alerts",
+      "version": "1.0.0",
+      "packageName": "prismgate-plugin-webhook-alerts",
+      "pluginType": "middleware",
+      "pluginKind": "middleware",
+      "tier": "community",
+      "kind": "git",
+      "spec": "https://github.com/chinbor/prismgate-plugin-webhook-alerts#1201db206c49ca7b0a0cd82eccd349676b9fc2e1",
+      "repository": "https://github.com/chinbor/prismgate-plugin-webhook-alerts",
+      "fullName": "chinbor/prismgate-plugin-webhook-alerts",
+      "defaultBranch": "main",
+      "commit": "1201db206c49ca7b0a0cd82eccd349676b9fc2e1",
+      "bundleSha256": "7088982bea817693a8e66421316894755104af09f288e526bee3be35aaf7fdc8",
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "icon.svg",
+        "index.mjs",
+        "package.json",
+        "prism-plugin.json"
+      ],
+      "family": "中间件扩展",
+      "summary": "记录脱敏请求审计，并在任务失败时写入受控告警事件。",
+      "middleware": {
+        "hooks": [
+          "pre-route",
+          "pre-generate",
+          "post-generate",
+          "on-task-error"
+        ],
+        "order": 50,
+        "timeoutMs": 1500
+      },
+      "license": "MIT",
+      "minHostVersion": "0.1.0",
+      "permissions": {
+        "network": [],
+        "cli": [],
+        "browser": false,
+        "filesystem": "plugin-data"
+      },
+      "author": "chinbor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMxZjIzMzUiLz4KICA8cGF0aCBkPSJNMjQgMTJjLTUgMC04IDMuNC04IDguMlYyNmwtMyA0aDIybC0zLTR2LTUuOEMzMiAxNS40IDI5IDEyIDI0IDEyeiIgZmlsbD0iI2UwYWY2OCIvPgogIDxjaXJjbGUgY3g9IjI0IiBjeT0iMzQiIHI9IjIuNCIgZmlsbD0iI2Y3NzY4ZSIvPgogIDxwYXRoIGQ9Ik0zMyAxNmMyLjIgMS42IDMuNSA0IDMuNSA2LjgiIHN0cm9rZT0iIzdkY2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+",
+      "recentChangelog": "## 1.0.0\n\n- 初始版本：四阶段脱敏审计与任务失败受控告警。",
+      "stars": 0,
+      "updatedAt": "2026-12-31T17:22:41Z",
+      "security": {
+        "level": "pass",
+        "findings": []
+      }
     }
   ],
   "blocked": [],
   "stats": {
     "officialCount": 8,
-    "communityCount": 1,
+    "communityCount": 4,
     "blockedCount": 0
   }
 }
