@@ -118,7 +118,7 @@ function safeFile(name) {
   const parts = name.split('/');
   if (parts.length > 3) return false;
   const file = parts[parts.length - 1];
-  if (!/^[a-z0-9][a-z0-9_.-]*\.(?:mjs|js|cjs|json|md|svg|css)$/i.test(file) || RESERVED_SEG.test(file)) return false;
+  if (!/^[a-z0-9][a-z0-9_.-]*\.(?:mjs|js|cjs|json|md|svg|css|ipynb)$/i.test(file) || RESERVED_SEG.test(file)) return false;
   for (let i = 0; i < parts.length - 1; i++) {
     const seg = parts[i];
     if (!/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(seg) || seg.toLowerCase() === 'node_modules' || RESERVED_SEG.test(seg)) {
@@ -638,6 +638,11 @@ async function inspectRepository(repo, tier) {
   const prerequisites = validatePrerequisites(manifest.prerequisites);
 
   const fileNames = collectBundleFileNames(pkg, manifest);
+  for (const name of fileNames) {
+    if (/\.ipynb$/i.test(name) && (tier !== 'official' || !/^notebooks\/[^/]+\.ipynb$/i.test(name))) {
+      throw new Error('Notebooks must be in the notebooks directory of an official plugin');
+    }
+  }
   const files = {
     'package.json': pkgText,
     'prism-plugin.json': manifestText,
