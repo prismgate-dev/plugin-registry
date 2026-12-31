@@ -1,0 +1,19 @@
+{
+  "name": "@prismgate/plugin-registry",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated signed plugin registry & SAST security scanner for PrismGate",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-registry.mjs",
+    "verify": "node scripts/verify-registry.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prismgate-dev/plugin-registry"
+  },
+  "license": "MIT"
+}

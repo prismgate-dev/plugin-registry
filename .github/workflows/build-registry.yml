@@ -1,0 +1,71 @@
+name: Build & Publish Plugin Registry
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [plugin-updated]
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-registry
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Build & sign registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
+        run: |
+          node scripts/build-registry.mjs
+          test -f dist/registry.json
+          test -f dist/registry.sig
+          test -f dist/public-key.pem
+          test -f dist/index.html
+
+      - name: Offline Ed25519 signature self-check
+        run: node scripts/verify-registry.mjs dist/registry.json dist/registry.sig public-key.pem
+
+      - name: Publish dist/ to gh-pages branch
+        run: |
+          set -euo pipefail
+          WORK_DIR="$(mktemp -d)"
+          cp -a dist/. "$WORK_DIR/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git checkout -B gh-pages origin/gh-pages
+          else
+            git checkout --orphan gh-pages
+          fi
+          git rm -rf --ignore-unmatch . >/dev/null 2>&1 || true
+          cp -a "$WORK_DIR/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish to gh-pages."
+          else
+            git commit -m "chore(registry): update signed plugin index [skip ci]"
+            git push origin gh-pages
+          fi
