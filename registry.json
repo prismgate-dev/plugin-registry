@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2026-12-31T06:17:44.647Z",
+  "generatedAt": "2026-12-31T06:26:53.628Z",
   "official": [
     {
       "id": "aistudio",
@@ -11,12 +11,12 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-aistudio#1c472c26ac62c057529e48ca8e3b8c7e2864c308",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-aistudio#a5c7377846ab93b4207de3df659a558f4b7bfcf6",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-aistudio",
       "fullName": "prismgate-dev/prismgate-plugin-aistudio",
       "defaultBranch": "main",
-      "commit": "1c472c26ac62c057529e48ca8e3b8c7e2864c308",
-      "bundleSha256": "79c412d2001c6096e5d94f6ac2c6527b47b0ef3968203518068e30894a7a76fc",
+      "commit": "a5c7377846ab93b4207de3df659a558f4b7bfcf6",
+      "bundleSha256": "7f4f13b81b55a530d663482dd5ed34ca9738d2cdba6f1403b0cccf4d3af7d6b5",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -40,56 +40,33 @@
       "accountDriver": "web+api-key",
       "license": "MIT",
       "riskNote": "需本机正版 Chrome/Edge",
+      "permissions": {
+        "network": [
+          "aistudio.google.com",
+          "*.googleapis.com",
+          "accounts.google.com",
+          "one.google.com"
+        ],
+        "cli": [
+          "chrome"
+        ],
+        "browser": true,
+        "filesystem": "plugin-data"
+      },
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA3OGU5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMzYiIGhlaWdodD0iMjkiIHJ4PSI3Ii8+CiAgICA8cGF0aCBkPSJtMTUgMTkgNiA1LTYgNW0xMCAwaDgiLz4KICA8L2c+Cjwvc3ZnPg==",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持 Google AI Studio 网页订阅与开发者 API Key 双通道隔离执行，覆盖对话、生图、语音合成、音频转写、视频与音乐生成。\n- 内置 `chrome-driver.mjs` 与 `waa-bridge.mjs` 离屏浏览器驱动桥接模块。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:52:15Z",
+      "updatedAt": "2026-12-31T06:26:34Z",
       "security": {
-        "level": "block",
+        "level": "warn",
         "findings": [
-          {
-            "severity": "high",
-            "code": "UNDECLARED_CHILD_PROCESS",
-            "file": "chrome-driver.mjs",
-            "message": "Importing child_process without declaring permissions.cli"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "chrome-driver.mjs",
-            "message": "Hardcoded HTTPS host \"accounts.google.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "chrome-driver.mjs",
-            "message": "Hardcoded HTTPS host \"aistudio.google.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"aistudio.google.com\" is not declared in permissions.network"
-          },
           {
             "severity": "medium",
             "code": "UNDECLARED_NETWORK_HOST",
             "file": "index.mjs",
             "message": "Hardcoded HTTPS host \"alkalimakersuite-pa.clients6.google.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"generativelanguage.googleapis.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"one.google.com\" is not declared in permissions.network"
           },
           {
             "severity": "medium",
@@ -114,11 +91,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#b710690386f26a03d4d85cfec47afbd513f79792",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#7b686f97fdadd11f4b225283024eaf401bd35382",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-colab",
       "fullName": "prismgate-dev/prismgate-plugin-colab",
       "defaultBranch": "main",
-      "commit": "b710690386f26a03d4d85cfec47afbd513f79792",
+      "commit": "7b686f97fdadd11f4b225283024eaf401bd35382",
       "bundleSha256": "4a9c70521fda8612567cedc14c007913e1204bc12fd7b85503f11f5937f3cb99",
       "files": [
         "CHANGELOG.md",
@@ -182,7 +159,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIyIDE3YTggOCAwIDEgMCAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZTg3MTBhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2IDE3YTggOCAwIDEgMSAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIwIDE3bDggMTQiLz4KICA8cGF0aCBzdHJva2U9IiNlODcxMGEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMjggMTdsLTggMTQiLz4KPC9zdmc+",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n- 初始正式发布：正式收纳为 PrismGate 官方插件（`@prismgate/plugin-colab`），支持隔离网页登录、账号邮箱与 Pro/Pro+ 订阅识别、CU 计算单元余额查询、声明式 `google-colab-cli` 一键安装与 PyPI 更新检测，内置 12 个 CPU / T4 配方及按类型自动构造试运行示例载荷。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:58:38Z",
+      "updatedAt": "2026-12-31T06:19:22Z",
       "security": {
         "level": "pass",
         "findings": []
@@ -196,11 +173,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#2b4209f5ebe72593d351dc729cad72f476c534d5",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#9b0db472a289f1d2bf4e3dac11c1cebeb693c655",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-flow",
       "fullName": "prismgate-dev/prismgate-plugin-flow",
       "defaultBranch": "main",
-      "commit": "2b4209f5ebe72593d351dc729cad72f476c534d5",
+      "commit": "9b0db472a289f1d2bf4e3dac11c1cebeb693c655",
       "bundleSha256": "378f504ef1307fc1eb3c45c153c7f6e2107b646c3b2328fd2e4d1d397e4fd36e",
       "files": [
         "CHANGELOG.md",
@@ -224,7 +201,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzQyODVmNCIgZD0iTTUgMzdRMTggNSA0MyA5TDM0IDIyUTIxIDIwIDE1IDM5WiIvPgogIDxwYXRoIGZpbGw9IiMxMmJiYTEiIGQ9Ik0xOCAzOVEyNiAyMiA0MyAyM0wzMyAzOFoiLz4KPC9zdmc+",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Google Flow 生成高质量图片与 Veo 3.1 视频，支持多参考图缓存复用及视频续写。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:52:32Z",
+      "updatedAt": "2026-12-31T06:19:29Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -245,11 +222,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic#70d50152a3f3c3142b5f46ac5cb7456d9db08fb4",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic#917fcde8b70e0fa79f3fbd78bb5d6a67e690fcc5",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic",
       "fullName": "prismgate-dev/prismgate-plugin-flowmusic",
       "defaultBranch": "main",
-      "commit": "70d50152a3f3c3142b5f46ac5cb7456d9db08fb4",
+      "commit": "917fcde8b70e0fa79f3fbd78bb5d6a67e690fcc5",
       "bundleSha256": "12803a2b2f5d269548a5bbf2c2f640c976424f03d7aa95bc8e2d27eec3e5630d",
       "files": [
         "CHANGELOG.md",
@@ -272,7 +249,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iI2FiNWNjZiIgZD0iTTE4IDExIDQwIDZWMzJhOCA3IDAgMSAxLTUtN1YxNUwyMiAxOFYzNmE4IDcgMCAxIDEtNS03WiIvPgo8L3N2Zz4=",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Google Flow Music（Lyria）根据风格提示词与歌词异步生成音乐音轨。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:52:54Z",
+      "updatedAt": "2026-12-31T06:19:36Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -299,11 +276,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-gemini#030cab515de819d46accad1833c9dc6e5e269f60",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-gemini#81629f79018b58d5fee2284c592aa65707cc0c70",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-gemini",
       "fullName": "prismgate-dev/prismgate-plugin-gemini",
       "defaultBranch": "main",
-      "commit": "030cab515de819d46accad1833c9dc6e5e269f60",
+      "commit": "81629f79018b58d5fee2284c592aa65707cc0c70",
       "bundleSha256": "f51f08325a49aca9315c751a2494050bf31af15385c6456ca5346954f2f9ef80",
       "files": [
         "CHANGELOG.md",
@@ -328,7 +305,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdlbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmYTc2NjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM1Mzc0ZjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRiZGFmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBmaWxsPSJ1cmwoI2dlbSkiIGQ9Ik0yNCAyUTI3IDIxIDQ2IDI0IDI3IDI3IDI0IDQ2IDIxIDI3IDIgMjQgMjEgMjEgMjQgMiIvPgo8L3N2Zz4=",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Google Gemini 网页账号进行多模型对话、图像生成与语音朗读（TTS）。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:53:12Z",
+      "updatedAt": "2026-12-31T06:19:43Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -349,11 +326,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok#8e72e60c8ee62fc78a581899326c3fd63411935d",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok#3889eed3a03ea549a14bff5a2fb14540c0bae21f",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok",
       "fullName": "prismgate-dev/prismgate-plugin-grok",
       "defaultBranch": "main",
-      "commit": "8e72e60c8ee62fc78a581899326c3fd63411935d",
+      "commit": "3889eed3a03ea549a14bff5a2fb14540c0bae21f",
       "bundleSha256": "8b8df2cd657655beb21a4fb9c7ae8194e121a58538eb6efe08864592d6b0a9b9",
       "files": [
         "CHANGELOG.md",
@@ -378,7 +355,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxODE4MWIiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI1IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmNGY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNTggMTgiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAyMyAyNSkiLz4KICA8cGF0aCBmaWxsPSIjZjRmNGY1IiBkPSJNMzkgOSAyNS41IDI4IDE4IDMwLjVaIi8+Cjwvc3ZnPg==",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Grok 网页账号进行流式/非流式对话与 Imagine 图像/视频创作，按账号订阅权限自动发现可用模型。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:53:31Z",
+      "updatedAt": "2026-12-31T06:19:49Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -405,11 +382,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#1051802ffa8e81a9e9b1528e36161b28a347a8aa",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#404f4b027c913d10128b7629d2461f272f88ddfc",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "1051802ffa8e81a9e9b1528e36161b28a347a8aa",
+      "commit": "404f4b027c913d10128b7629d2461f272f88ddfc",
       "bundleSha256": "4a965f604001688fe33765cadb27f14a984f319dba8c723c122d139831cafc4e",
       "files": [
         "CHANGELOG.md",
@@ -434,7 +411,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
       "recentChangelog": "## [1.0.1] - 2026-12-31\n\n- 文档：新增「热更新实测版本说明（v1.0.1）」段落，明确官方热覆盖通道、账号保留与一键恢复随包内置版行为，用于在线热更新端到端实测验收。\n\n## [1.0.0] - 2026-12-31\n\n- 初始正式发布：支持 Muse 隔离网页登录、对话、生图（含 2.0）、两阶段异步视频生成、周用量同步与官方独立仓库热更新。",
       "stars": 0,
-      "updatedAt": "2026-12-31T05:11:15Z",
+      "updatedAt": "2026-12-31T06:19:55Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -455,11 +432,11 @@
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#b7d67bce014782c23c5307dd030005b02205480c",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#e79a877c6d0e16d23e2442aea459e134c5fb3ca8",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-vids",
       "fullName": "prismgate-dev/prismgate-plugin-vids",
       "defaultBranch": "main",
-      "commit": "b7d67bce014782c23c5307dd030005b02205480c",
+      "commit": "e79a877c6d0e16d23e2442aea459e134c5fb3ca8",
       "bundleSha256": "9da61bfb51225044b616e95e76c19d6ccf990ae79363178d8cf7caec723585f6",
       "files": [
         "CHANGELOG.md",
@@ -486,7 +463,7 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iIzE3YWY4OSIvPgogIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMCAxNiAzMyAyNCAyMCAzMloiLz4KPC9zdmc+",
       "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：通过 Google Vids 文档编辑器上下文调用图片、视频、语音和音乐 4 项内置创作能力。",
       "stars": 0,
-      "updatedAt": "2026-12-31T04:54:15Z",
+      "updatedAt": "2026-12-31T06:20:01Z",
       "security": {
         "level": "warn",
         "findings": [
