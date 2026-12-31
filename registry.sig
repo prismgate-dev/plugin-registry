@@ -1,7 +1,7 @@
 {
   "algorithm": "ed25519",
   "keyId": "prismgate-official-2026",
-  "sha256": "c5d4e59fdfae75b566fd6db5c059e3b7809a48e83b0cb786b552b6d4c1b08002",
-  "signature": "OEtG8+nCOfV8aicB0+elksaUb6XeLgs4UpTJQ636UXtbYnFpLYBCz4XmtaxGRFMaBdWBbpdbuc/9J/iSaP+VBg==",
-  "signedAt": "2026-12-31T09:03:12.046Z"
+  "sha256": "f2f6e1264aeba6b215c45bfb23fdbff558fa20bace6850562eedfc2b99cd73ac",
+  "signature": "8ZGv8FAhLUytM7H2hXRXWbb4VlNR2RsHUo4B8vf/iW9721FNP0EkQWRqr0nfgK8fCT8V92awAXDFJT9L597sBg==",
+  "signedAt": "2026-12-31T14:49:27.036Z"
 }
