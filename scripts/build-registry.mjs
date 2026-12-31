@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
+const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PUBLIC_KEY_PATH = path.join(ROOT_DIR, 'public-key.pem');
 
@@ -760,39 +761,142 @@ function renderIndexHtml(registry, sigObj, pubKeyFingerprint) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PrismGate Plugin Registry</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <style>
-    :root { color-scheme: dark; --bg: #0b0f19; --card: #121826; --border: #232c41; --text: #e2e8f0; --muted: #94a3b8; --accent: #60a5fa; }
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --card: #111114;
+      --surface: #17171c;
+      --border: #27272a;
+      --border-strong: rgba(228, 228, 231, 0.22);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #f05110;
+      --accent-soft: #ff7a3d;
+      --accent-glow: rgba(240, 81, 16, 0.14);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 65% 32% at 50% -8%, var(--accent-glow), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
     main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    h2 { margin: 32px 0 12px; font-size: 18px; }
+    .brand-header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(240, 81, 16, 0.18);
+    }
+    h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; color: var(--text); }
+    h2 { margin: 32px 0 12px; font-size: 18px; color: var(--text); letter-spacing: -0.01em; }
     .muted { color: var(--muted); font-size: 13px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 24px 0; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .metric { font-size: 28px; font-weight: 700; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .metric { font-size: 28px; font-weight: 700; margin-top: 4px; color: var(--text); }
     .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 13px; }
-    .btn:hover { border-color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: rgba(240, 81, 16, 0.1);
+      color: var(--text);
+      text-decoration: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
     th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
-    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    th {
+      color: var(--muted);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
     tr:last-child td { border-bottom: none; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+    a { color: var(--accent-soft); text-decoration: none; }
+    a:hover { color: var(--accent); text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #e4e4e7;
+    }
     .plugin-cell { display: flex; align-items: center; gap: 10px; }
-    .icon { border-radius: 6px; background: #1e293b; padding: 2px; flex-shrink: 0; }
+    .icon {
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px;
+      flex-shrink: 0;
+    }
     .badge { display: inline-block; padding: 2px 8px; border: 1px solid; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .cap { display: inline-block; padding: 2px 6px; border-radius: 6px; background: #1e293b; color: #cbd5e1; font-size: 11px; margin-right: 4px; }
-    .meta-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 13px; margin-top: 16px; }
+    .cap {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+    .meta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      margin-top: 16px;
+    }
     .meta-box div { margin: 4px 0; word-break: break-all; }
   </style>
 </head>
 <body>
   <main>
-    <h1>PrismGate Plugin Registry</h1>
-    <div class="muted">Automated signed plugin index &amp; static security scanner (Schema v${escapeHtml(registry.schemaVersion)})</div>
+    <div class="brand-header">
+      <img class="brand-logo" src="./logo.svg" alt="PrismGate" width="44" height="44" />
+      <div>
+        <h1>PrismGate Plugin Registry</h1>
+        <div class="muted">Automated signed plugin index &amp; static security scanner (Schema v${escapeHtml(registry.schemaVersion)})</div>
+      </div>
+    </div>
 
     <div class="grid">
       <div class="card"><div class="muted">Official Plugins</div><div class="metric">${escapeHtml(registry.stats.officialCount)}</div></div>
@@ -964,6 +1068,13 @@ async function main() {
       .replace(/-----END PUBLIC KEY-----/g, '')
       .replace(/\s+/g, '');
     pubKeyFingerprint = crypto.createHash('sha256').update(Buffer.from(spkiB64, 'base64')).digest('hex');
+  }
+
+  for (const assetName of ['logo.svg', 'logo.png']) {
+    const srcAsset = path.join(ASSETS_DIR, assetName);
+    if (fs.existsSync(srcAsset)) {
+      fs.copyFileSync(srcAsset, path.join(DIST_DIR, assetName));
+    }
   }
 
   fs.writeFileSync(
