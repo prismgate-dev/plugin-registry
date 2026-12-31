@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2026-12-31T08:57:37.496Z",
+  "generatedAt": "2026-12-31T09:03:12.045Z",
   "official": [
     {
       "id": "aistudio",
@@ -380,17 +380,17 @@
     {
       "id": "muse",
       "name": "Muse",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#404f4b027c913d10128b7629d2461f272f88ddfc",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#7b213818f700d5609bf089fbb0a9b10dd65da4bd",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "404f4b027c913d10128b7629d2461f272f88ddfc",
-      "bundleSha256": "4a965f604001688fe33765cadb27f14a984f319dba8c723c122d139831cafc4e",
+      "commit": "7b213818f700d5609bf089fbb0a9b10dd65da4bd",
+      "bundleSha256": "52fcc65b34040f19879886cb2f505e9544e98bccdc644e02205230119f9945c9",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -412,9 +412,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
-      "recentChangelog": "## [1.0.1] - 2026-12-31\n\n- 文档：新增「热更新实测版本说明（v1.0.1）」段落，明确官方热覆盖通道、账号保留与一键恢复随包内置版行为，用于在线热更新端到端实测验收。\n\n## [1.0.0] - 2026-12-31\n\n- 初始正式发布：支持 Muse 隔离网页登录、对话、生图（含 2.0）、两阶段异步视频生成、周用量同步与官方独立仓库热更新。",
+      "recentChangelog": "## [1.0.2] - 2026-12-31\n\n- 刷新账号时优先读取已打开的用量面板，缺少数据时在后台尝试加载 Muse 设置页。无法核实时保留空值。\n\n## [1.0.1] - 2026-12-31\n\n- 文档：新增「热更新实测版本说明（v1.0.1）」段落，明确官方热覆盖通道、账号保留与一键恢复随包内置版行为，用于在线热更新端到端实测验收。",
       "stars": 0,
-      "updatedAt": "2026-12-31T06:19:55Z",
+      "updatedAt": "2026-12-31T09:02:50Z",
       "security": {
         "level": "warn",
         "findings": [
