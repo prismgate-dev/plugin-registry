@@ -212,6 +212,17 @@ function validateNames(names, field) {
   }
 }
 
+/** Same limits as the client SDK: up to 10 keywords of 1-32 characters; spaces are allowed. */
+function validateKeywords(keywords) {
+  if (
+    !Array.isArray(keywords) ||
+    keywords.length > 10 ||
+    keywords.some((word) => typeof word !== 'string' || !word.trim() || word.trim().length > 32)
+  ) {
+    throw new Error('Invalid contributes.commands.keywords');
+  }
+}
+
 function validateContributions(value) {
   if (!isPlainObject(value) || Object.keys(value).some((key) =>
     !['views', 'commands', 'settings', 'events', 'mediaResolvers'].includes(key))) {
@@ -240,7 +251,7 @@ function validateContributions(value) {
             throw new Error('View order must be a finite number');
           }
         } else if (field === 'keywords') {
-          if (item.keywords !== undefined) validateNames(item.keywords, 'contributes.commands.keywords');
+          if (item.keywords !== undefined) validateKeywords(item.keywords);
         } else {
           optionalText(item[field], key + '.' + field, 512);
         }

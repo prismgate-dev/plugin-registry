@@ -143,3 +143,12 @@ test('新清单字段会被保留，commands 可选字段不会被误拒', () =>
   assert.deepEqual(fields.contributes.commands[0].keywords, ['quota', 'radar']);
   assert.equal(fields.contributes.commands[0].pageKey, 'plugins');
 });
+
+test('命令关键词规则与客户端 SDK 一致', () => {
+  const check = (keywords) => () => extractCatalogManifestFields({ contributes: { commands: [{ id: 'a', title: 'A', keywords }] } });
+  assert.doesNotThrow(check(['open radar', '配额 雷达']));
+  assert.doesNotThrow(check(['a', 'a']));
+  assert.throws(check(Array.from({ length: 11 }, (_, i) => 'k' + i)), /keywords/);
+  assert.throws(check(['x'.repeat(33)]), /keywords/);
+  assert.throws(check([' ']), /keywords/);
+});
