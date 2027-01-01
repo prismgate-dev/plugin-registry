@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T11:03:35.377Z",
+  "generatedAt": "2027-01-01T11:07:00.687Z",
   "official": [
     {
       "id": "aistudio",
@@ -427,18 +427,18 @@
     {
       "id": "muse",
       "name": "Muse",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#3b84b1a8e5c3de0f8c5c3da2eb5a3d16727bd4ee",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#7e8fedf16fb67d2406439729f9bb43a73bc50cb9",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "3b84b1a8e5c3de0f8c5c3da2eb5a3d16727bd4ee",
-      "bundleSha256": "6ec697de5969d172aeb0453940c2f43e42eb30129c552a971d96114d5026f61d",
+      "commit": "7e8fedf16fb67d2406439729f9bb43a73bc50cb9",
+      "bundleSha256": "3851acf58613c8a1ede28129735dffc2b3c2e25a31acd3a96c3b0abaa5c6b123",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -461,9 +461,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.1.1\n\n- 精准适配 Muse 中文「设置 → 通用 → 使用情况」弹窗：支持 `使用情况` 分区标题、`周限额重置时间: M月D日` 无年份中文日期解析，以及 `额外的使用额度` / `剩余 10 亿个词元` 的中文单位（`万/亿`、`词元`）提取。\n- 当设置弹窗未使用 `role=\"dialog\"` 时增加基于设置项锚点的安全兜底解析。\n\n## 1.1.0\n\n- 登录、刷新和保活时先读取页面注入的账号状态和可见用量面板，缺失时后台直开设置页，最多轮询 8 秒。\n- 支持中英文套餐、周额度小数、Tokens 余额与消耗、重置时间。按网页账号统计本地成功对话、图片和视频次数。\n- 保留原有模型、登录凭据、视频超时配置和多账号故障转移行为。",
+      "recentChangelog": "## 1.1.2\n\n- 主动采集 `https://muse.ai/?settings_tab=general` 时显式传入 `{ reload: true }`，修复同源复用的隐藏窗口停留在 `https://muse.ai/` 导致设置弹窗未打开的问题。\n\n## 1.1.1\n\n- 精准适配 Muse 中文「设置 → 通用 → 使用情况」弹窗：支持 `使用情况` 分区标题、`周限额重置时间: M月D日` 无年份中文日期解析，以及 `额外的使用额度` / `剩余 10 亿个词元` 的中文单位（`万/亿`、`词元`）提取。\n- 当设置弹窗未使用 `role=\"dialog\"` 时增加基于设置项锚点的安全兜底解析。",
       "stars": 0,
-      "updatedAt": "2027-01-01T11:03:16Z",
+      "updatedAt": "2027-01-01T11:06:40Z",
       "security": {
         "level": "warn",
         "findings": [
