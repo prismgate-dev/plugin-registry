@@ -604,8 +604,16 @@ function hasModuleImport(code, moduleNames) {
   return re.test(code);
 }
 
+/** Abort before signing so a broken official plugin never vanishes from the live index; the last good one stays published. */
+function assertOfficialComplete(failures) {
+  if (failures.length) {
+    throw new Error(`Official plugins failed, keeping the published index: ${failures.join('; ')}`);
+  }
+}
+
 export {
   ALLOWED_CAPABILITIES,
+  assertOfficialComplete,
   bundleDigest,
   extractCatalogManifestFields,
   isCodeManifest,
@@ -1150,6 +1158,7 @@ async function main() {
   );
 
   const officialEntries = [];
+  const officialFailures = [];
   const officialIds = new Set();
 
   for (const repo of officialCandidates) {
@@ -1161,9 +1170,11 @@ async function main() {
         `[official] ${entry.id}@${entry.version} (${entry.commit.slice(0, 7)}) sast=${entry.security.level} findings=${entry.security.findings.length}`,
       );
     } catch (err) {
-      console.error(`[official] SKIP ${repo.full_name}: ${err.message}`);
+      console.error(`[official] FAIL ${repo.full_name}: ${err.message}`);
+      officialFailures.push(`${repo.full_name}: ${err.message}`);
     }
   }
+  assertOfficialComplete(officialFailures);
   officialEntries.sort((a, b) => a.id.localeCompare(b.id));
 
   const communityCandidates = (Array.isArray(communitySearch?.items) ? communitySearch.items : []).filter((r) => {

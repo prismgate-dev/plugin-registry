@@ -3,12 +3,21 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import {
   ALLOWED_CAPABILITIES,
+  assertOfficialComplete,
   bundleDigest,
   extractCatalogManifestFields,
   isCodeManifest,
   normalizeCapabilities,
   safeFile,
 } from '../scripts/build-registry.mjs';
+
+test('任一官方插件校验失败时中止构建，不发布缺失插件的索引', () => {
+  assert.doesNotThrow(() => assertOfficialComplete([]));
+  assert.throws(
+    () => assertOfficialComplete(['prismgate-dev/prismgate-plugin-demo: Unsupported capability: x']),
+    /prismgate-plugin-demo/,
+  );
+});
 
 test('能力白名单包含 transcribe，未知能力会被拒绝', () => {
   assert.equal(ALLOWED_CAPABILITIES.includes('transcribe'), true);
