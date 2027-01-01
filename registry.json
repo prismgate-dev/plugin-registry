@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T06:54:41.900Z",
+  "generatedAt": "2027-01-01T06:58:36.284Z",
   "official": [
     {
       "id": "aistudio",
@@ -324,6 +324,63 @@
             "code": "UNDECLARED_NETWORK_HOST",
             "file": "index.mjs",
             "message": "Hardcoded HTTPS host \"gemini.google.com\" is not declared in permissions.network"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grok",
+      "name": "Grok Web",
+      "version": "1.1.0",
+      "packageName": "@prismgate/plugin-grok",
+      "pluginType": "provider",
+      "pluginKind": "provider",
+      "tier": "official",
+      "kind": "git",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-web#5f1770e49b1ec96be9e15c021a2942b857bbd14d",
+      "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-web",
+      "fullName": "prismgate-dev/prismgate-plugin-grok-web",
+      "defaultBranch": "main",
+      "commit": "5f1770e49b1ec96be9e15c021a2942b857bbd14d",
+      "bundleSha256": "5585d6f74c44604ffe29d88ca1a87b56dc8c0f075d43030ee4178632246008b9",
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "icon.svg",
+        "index.mjs",
+        "package.json",
+        "prism-plugin.json"
+      ],
+      "codePlugin": true,
+      "family": "Grok",
+      "summary": "通过 SSO 登录 Grok 网页订阅账号，使用对话、Imagine 生图、改图和生视频。Device OAuth 实时模型发现与 grok-imagine-video-1.5 请另装官方 Grok Build 插件（prismgate-plugin-grok-build）。",
+      "capabilities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "accountDriver": "web",
+      "license": "MIT",
+      "author": "prismgate-dev",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxODE4MWIiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI1IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmNGY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNTggMTgiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAyMyAyNSkiLz4KICA8cGF0aCBmaWxsPSIjZjRmNGY1IiBkPSJNMzkgOSAyNS41IDI4IDE4IDMwLjVaIi8+Cjwvc3ZnPg==",
+      "recentChangelog": "## [1.1.0] - 2027-01-01\n\n- 插件更名为 Grok Web，沿用原有账号、登录态和路由。Device OAuth 通道由独立的 Grok Build 插件提供。\n- 生图回退未出图且额度耗尽、视频仅返回占位文本或限流时，通知网关切换账号，按模型冷却 5 分钟。\n- 对话限流返回可重试的 429 响应，建议 1 分钟后重试。\n\n## [1.0.2] - 2027-01-01\n\n- 视频生成改用 imagine-video-gen，按提示词、画幅、时长和分辨率提交文生视频请求。\n- Imagine 生图先重置会话，再发送请求 ID、画幅、质量模式和生成数量。\n- 对话回退启用生图工具，识别流式图片地址并与最终结果去重。",
+      "stars": 0,
+      "updatedAt": "2027-01-01T06:43:08Z",
+      "security": {
+        "level": "warn",
+        "findings": [
+          {
+            "severity": "medium",
+            "code": "UNDECLARED_NETWORK_HOST",
+            "file": "index.mjs",
+            "message": "Hardcoded HTTPS host \"assets.grok.com\" is not declared in permissions.network"
+          },
+          {
+            "severity": "medium",
+            "code": "UNDECLARED_NETWORK_HOST",
+            "file": "index.mjs",
+            "message": "Hardcoded HTTPS host \"grok.com\" is not declared in permissions.network"
           }
         ]
       }
@@ -803,7 +860,7 @@
   ],
   "blocked": [],
   "stats": {
-    "officialCount": 8,
+    "officialCount": 9,
     "communityCount": 4,
     "blockedCount": 0
   }
