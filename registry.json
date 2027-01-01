@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T11:47:48.626Z",
+  "generatedAt": "2027-01-01T11:51:31.314Z",
   "official": [
     {
       "id": "aistudio",
@@ -427,18 +427,18 @@
     {
       "id": "muse",
       "name": "Muse",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#6cce22cfdbe12595a987854bd8007dbef6d451fc",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#261713f8f9da87078ee4be0adeccdea9c477fc3d",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "6cce22cfdbe12595a987854bd8007dbef6d451fc",
-      "bundleSha256": "10685b347dd1e49b69624ca7ab1512c63843a911146e80f21d1cb16227c1a9df",
+      "commit": "261713f8f9da87078ee4be0adeccdea9c477fc3d",
+      "bundleSha256": "a1e82fc39d249f538dc46a45dcef6175aff582c021b1ce9ea4ec79fc7e80ee9c",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -467,9 +467,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.2.0\n\n- 优先通过 Muse 订阅接口获取套餐、周用量、词元余额和重置时间，接口不可用时串行读取中英文设置页。\n- 同账号合并并发请求，成功结果最多复用 60 秒，周额度重置后重新读取。\n- Tokens 剩余和已用摘要使用万、亿及千分位，保留原始数值。\n\n## 1.1.2\n\n- 主动采集 `https://muse.ai/?settings_tab=general` 时显式传入 `{ reload: true }`，修复同源复用的隐藏窗口停留在 `https://muse.ai/` 导致设置弹窗未打开的问题。",
+      "recentChangelog": "## 1.2.1\n\n- 登录、刷新和账号列表改为直接读取 Muse 页面中的助手昵称；页面 store、本地身份缓存或状态面板任一就绪即可显示，不再依赖可见面板首行。\n- 同一账号的昵称结果最多复用 60 秒，并发请求合并为一次读取；多账号按 profileId 隔离。读取失败时返回空值，不中断额度采集。\n\n## 1.2.0\n\n- 优先通过 Muse 订阅接口获取套餐、周用量、词元余额和重置时间，接口不可用时串行读取中英文设置页。\n- 同账号合并并发请求，成功结果最多复用 60 秒，周额度重置后重新读取。\n- Tokens 剩余和已用摘要使用万、亿及千分位，保留原始数值。",
       "stars": 0,
-      "updatedAt": "2027-01-01T11:23:37Z",
+      "updatedAt": "2027-01-01T11:51:05Z",
       "security": {
         "level": "pass",
         "findings": []
