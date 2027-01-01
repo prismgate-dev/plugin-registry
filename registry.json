@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T07:50:40.278Z",
+  "generatedAt": "2027-01-01T07:55:20.065Z",
   "official": [
     {
       "id": "aistudio",
@@ -372,18 +372,18 @@
     {
       "id": "grok-build",
       "name": "Grok Build",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "packageName": "@prismgate/plugin-grok-build",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#26853c0871f963ed2a0dc25fe9fb199552b6959b",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#029c73140701a41872241de5feee19f160f19b3c",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-build",
       "fullName": "prismgate-dev/prismgate-plugin-grok-build",
       "defaultBranch": "main",
-      "commit": "26853c0871f963ed2a0dc25fe9fb199552b6959b",
-      "bundleSha256": "07442842ad52d1e7c4f92fba7d9ea7bbe2976e8d7c9ba9ca520938f985c004d3",
+      "commit": "029c73140701a41872241de5feee19f160f19b3c",
+      "bundleSha256": "86cd7b873feec91d71b4d8a21c4532bbc5b47ae8590dc7ce328d30b04f60fc1f",
       "files": [
         "CHANGELOG.md",
         "LICENSE.md",
@@ -418,9 +418,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzExMTgyNyIgZD0iTTkgM2g0Nmw2IDZ2NDZsLTYgNkg5bC02LTZWOXoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1ZWVhZDQiIHN0cm9rZS13aWR0aD0iNCIgZD0ibTE3IDIxIDExIDExLTExIDExbTE2IDBoMTUiLz4KICA8cGF0aCBmaWxsPSIjZmJiZjI0IiBkPSJNNDAgMTRoMTB2MTBoLTR2LTZoLTZ6Ii8+Cjwvc3ZnPg==",
-      "recentChangelog": "## 1.2.0\n- 新增多模态生图/改图支持（`grok-imagine-image`、`grok-imagine-image-pro`，接入 `/v1/images/generations` 与 `/v1/images/edits`）。\n- 升级模型发现逻辑：拉取 `/v1/models` 文本模型的同时，对 `/v1/images/generations` 与 `/v1/videos/generations` 执行零消耗权限探活，自动暴露账号可用的多模态生图与 `grok-imagine-video-1.5` 视频模型。\n- 独立配置新增默认生图宽高比（`defaultImageAspectRatio`）与默认生图张数（`defaultImageCount`）。\n- 移除「使用说明」中冗余的 Device OAuth 指引卡片，登录入口统一收敛在「登录账号」页签。\n\n## 1.1.0\n\n- 接入 PrismGate 原生设备授权，浏览器确认后自动保存账号，支持等待、降频、过期和拒绝状态。\n- 保留手动导入凭证和已有账号，沿用多账号独立刷新与轮换存储。",
+      "recentChangelog": "## 1.3.0\n- 接入 `/v1/user` 与 `/v1/billing` 接口及 JWT 订阅等级解析，自动展示账号昵称、脱敏邮箱（支持点击查看完整邮箱）、订阅档位、账期重置日与可见模型数。\n- 设备授权登录（`deviceAuthPoll`）完成后自动同步账号资料与全量多模态模型目录，未自定义名称时自动使用账号昵称。\n\n## 1.2.0\n- 新增多模态生图/改图支持（`grok-imagine-image`、`grok-imagine-image-pro`，接入 `/v1/images/generations` 与 `/v1/images/edits`）。\n- 升级模型发现逻辑：拉取 `/v1/models` 文本模型的同时，对 `/v1/images/generations` 与 `/v1/videos/generations` 执行零消耗权限探活，自动暴露账号可用的多模态生图与 `grok-imagine-video-1.5` 视频模型。\n- 独立配置新增默认生图宽高比（`defaultImageAspectRatio`）与默认生图张数（`defaultImageCount`）。\n- 移除「使用说明」中冗余的 Device OAuth 指引卡片，登录入口统一收敛在「登录账号」页签。",
       "stars": 0,
-      "updatedAt": "2027-01-01T07:50:22Z",
+      "updatedAt": "2027-01-01T07:55:00Z",
       "security": {
         "level": "pass",
         "findings": []
