@@ -612,8 +612,8 @@ async function inspectRepository(repo, tier) {
   }
   if (tier === 'official') {
     const match = OFFICIAL_REPO_RE.exec(fullName);
-    if (!match || match[1] !== id) {
-      throw new Error(`Official repo ${fullName} does not match manifest id "${id}"`);
+    if (!match) {
+      throw new Error(`Official repo ${fullName} does not match prismgate-dev/prismgate-plugin-*`);
     }
   }
 
