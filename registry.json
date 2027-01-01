@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T11:23:51.336Z",
+  "generatedAt": "2027-01-01T11:47:48.626Z",
   "official": [
     {
       "id": "aistudio",
@@ -539,18 +539,18 @@
     {
       "id": "autodl",
       "name": "AutoDL 云算力",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "packageName": "@prismgate-community/prismgate-plugin-autodl",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "community",
       "kind": "git",
-      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#ee07eb58e1d57362b87177b463d34d1c47fcabdf",
+      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#53d7f74bf25994a9d9186a89a2c46eb4e158fb94",
       "repository": "https://github.com/chinbor/prismgate-plugin-autodl",
       "fullName": "chinbor/prismgate-plugin-autodl",
       "defaultBranch": "main",
-      "commit": "ee07eb58e1d57362b87177b463d34d1c47fcabdf",
-      "bundleSha256": "13a5403b1433e1b5d96744f28874c013f1203cc4f0f27721faf7c3cf2c67b566",
+      "commit": "53d7f74bf25994a9d9186a89a2c46eb4e158fb94",
+      "bundleSha256": "08db83ccff08bbebbb6c9c9075b1d185995d281699c75290655fa600624abe3e",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -607,9 +607,9 @@
       "author": "chinbor",
       "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImF1dG9kbC1iZyIgeDE9IjQiIHkxPSI0IiB4Mj0iNDQiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYyOTY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMTY2OGRjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2YjZkNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXV0b2RsLWJvbHQiIHgxPSIxOCIgeTE9IjEyIiB4Mj0iMzIiIHkyPSIzNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2JhZTZmZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTEiIGZpbGw9InVybCgjYXV0b2RsLWJnKSIvPgogIDxyZWN0IHg9IjkuNSIgeT0iOS41IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI3IiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDxwYXRoIGQ9Ik0xNSAzM0wyMi42IDEzLjVDMjMuMSAxMi4yIDI0LjkgMTIuMiAyNS40IDEzLjVMMzMgMzMiIHN0cm9rZT0idXJsKCNhdXRvZGwtYm9sdCkiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTguNiAyNS44SDI5LjQiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0LjUiIGN5PSIxNC41IiByPSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPGNpcmNsZSBjeD0iMzMuNSIgY3k9IjE0LjUiIHI9IjIiIGZpbGw9IiM2N2U4ZjkiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjM0LjUiIHI9IjIiIGZpbGw9IiM3ZGQzZmMiLz4KPC9zdmc+",
-      "recentChangelog": "## [2.3.0] - 2027-01-01\n\n- 对外提供三个原子模型 ID。MiniMax H3 根据参考音频选择 8 步 Ref2VA 或 4 步 FL2VA，另提供 Qwen-Image-Edit 和 Wan2.2 I2V-A14B。MiniMax H3 默认 INT8 ConvRot，保留 GGUF 和 FP8。\n- 复用常驻 ComfyUI，支持 SSH 转发和 HTTP 直连。每次提交前释放显存，按实例的 v3 AUTOGROW 元数据连接参考媒体。\n- 视频任务返回 202 后在原账号与实例上轮询，完成后重新计算空闲关机时间。保留账号级故障转移和脱敏 SSH 诊断。\n\n## [2.2.0] - 2027-01-01\n\n- 接入 PrismGate 标准多账号池故障转移信号：余额低于 `minBalance`（`AUTODL_LOW_BALANCE`，冷却 5 分钟）、GPU 库存不足/售罄（`AUTODL_NO_STOCK`，冷却 2 分钟）及 API 限流（`AUTODL_RATE_LIMITED`，冷却 1 分钟）返回标准 `status: 429, retryable: true, cooldownScope: 'account'`，支持多 AutoDL 账号自动切换；已提交远程推理中断保持不可重试，防止重复计费。",
+      "recentChangelog": "## [2.3.1] - 2027-01-01\n\n- 逐账号校验 AutoDL 钱包，三个原子模型仅对通过校验的账号提供 live 权限证据。\n- 补齐 endpoint，桌面试运行和网关请求由插件执行，开发者 Token 留在插件内。\n- 保留平台业务错误码与消息，自动建机权限不足时提示企业认证和个人账号手动开机方案。\n\n## [2.3.0] - 2027-01-01\n\n- 对外提供三个原子模型 ID。MiniMax H3 根据参考音频选择 8 步 Ref2VA 或 4 步 FL2VA，另提供 Qwen-Image-Edit 和 Wan2.2 I2V-A14B。MiniMax H3 默认 INT8 ConvRot，保留 GGUF 和 FP8。\n- 复用常驻 ComfyUI，支持 SSH 转发和 HTTP 直连。每次提交前释放显存，按实例的 v3 AUTOGROW 元数据连接参考媒体。\n- 视频任务返回 202 后在原账号与实例上轮询，完成后重新计算空闲关机时间。保留账号级故障转移和脱敏 SSH 诊断。",
       "stars": 0,
-      "updatedAt": "2027-01-01T09:06:15Z",
+      "updatedAt": "2027-01-01T11:47:19Z",
       "security": {
         "level": "pass",
         "findings": []
