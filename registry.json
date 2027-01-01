@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T06:19:28.107Z",
+  "generatedAt": "2027-01-01T06:25:43.481Z",
   "official": [
     {
       "id": "aistudio",
@@ -331,18 +331,18 @@
     {
       "id": "grok",
       "name": "Grok",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "packageName": "@prismgate/plugin-grok",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok#d0a0ce36a7ddb9548942eb4c3965870fcc1fae79",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok#b26fc16989213ec70dfe20542f7191bdff8f81f8",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok",
       "fullName": "prismgate-dev/prismgate-plugin-grok",
       "defaultBranch": "main",
-      "commit": "d0a0ce36a7ddb9548942eb4c3965870fcc1fae79",
-      "bundleSha256": "bd42c4883fdf924f28e9a20fa9bf23ace6b85ac599b544e8c892cdc649d1b218",
+      "commit": "b26fc16989213ec70dfe20542f7191bdff8f81f8",
+      "bundleSha256": "7002e233eb31482a3123c888388d2e52d9ff3ee72a509b4d0a534334c438b524",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -364,9 +364,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxODE4MWIiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI1IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmNGY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNTggMTgiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAyMyAyNSkiLz4KICA8cGF0aCBmaWxsPSIjZjRmNGY1IiBkPSJNMzkgOSAyNS41IDI4IDE4IDMwLjVaIi8+Cjwvc3ZnPg==",
-      "recentChangelog": "## [1.0.1] - 2027-01-01\n\n- 具备 Imagine 权限的账号可发现视频模型，视频结果同步返回到 data。\n- Imagine WebSocket 限流或未出图时改用对话接口生图，回退仍无图片时保留限流提示。\n\n## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Grok 网页账号进行流式/非流式对话与 Imagine 图像/视频创作，按账号订阅权限自动发现可用模型。",
+      "recentChangelog": "## [1.0.2] - 2027-01-01\n\n- 视频生成改用 imagine-video-gen，按提示词、画幅、时长和分辨率提交文生视频请求。\n- Imagine 生图先重置会话，再发送请求 ID、画幅、质量模式和生成数量。\n- 对话回退启用生图工具，识别流式图片地址并与最终结果去重。\n\n## [1.0.1] - 2027-01-01\n\n- 具备 Imagine 权限的账号可发现视频模型，视频结果同步返回到 data。\n- Imagine WebSocket 限流或未出图时改用对话接口生图，回退仍无图片时保留限流提示。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:18:32Z",
+      "updatedAt": "2027-01-01T06:24:23Z",
       "security": {
         "level": "warn",
         "findings": [
