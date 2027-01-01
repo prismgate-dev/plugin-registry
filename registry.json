@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T14:11:47.828Z",
+  "generatedAt": "2027-01-01T16:29:59.883Z",
   "official": [
     {
       "id": "aistudio",
@@ -41,6 +41,17 @@
       "accountDriver": "web+api-key",
       "license": "MIT",
       "riskNote": "需本机正版 Chrome/Edge",
+      "mediaHosts": [
+        "*.googleusercontent.com",
+        "storage.googleapis.com"
+      ],
+      "accountPrompt": {
+        "title": "添加 Google 账号",
+        "identifierLabel": "Google 邮箱（可选备注）",
+        "identifierPlaceholder": "name@gmail.com",
+        "syncLabel": "已登录，同步中…"
+      },
+      "identityMissingHint": "未识别当前 Google 邮箱",
       "permissions": {
         "network": [
           "aistudio.google.com",
@@ -101,11 +112,23 @@
       "capabilities": [
         "image",
         "speech",
-        "audio"
+        "audio",
+        "transcribe"
       ],
       "accountDriver": "web",
       "license": "MIT",
       "riskNote": "消耗计算单元",
+      "mediaHosts": [
+        "*.googleusercontent.com",
+        "storage.googleapis.com"
+      ],
+      "accountPrompt": {
+        "title": "添加 Google 账号",
+        "identifierLabel": "Google 邮箱（可选备注）",
+        "identifierPlaceholder": "name@gmail.com",
+        "syncLabel": "已登录，同步中…"
+      },
+      "identityMissingHint": "未识别当前 Google 邮箱",
       "permissions": {
         "network": [
           "colab.research.google.com",
@@ -185,6 +208,22 @@
       ],
       "accountDriver": "web",
       "license": "MIT",
+      "mediaHosts": [
+        "flow-content.google",
+        "*.googleusercontent.com",
+        "labs.google",
+        "storage.googleapis.com"
+      ],
+      "accountPrompt": {
+        "title": "添加 Google 账号",
+        "identifierLabel": "Google 邮箱（可选备注）",
+        "identifierPlaceholder": "name@gmail.com",
+        "syncLabel": "已登录，同步中…"
+      },
+      "creditsDisplay": {
+        "label": "积分"
+      },
+      "identityMissingHint": "未识别当前 Google 邮箱",
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzQyODVmNCIgZD0iTTUgMzdRMTggNSA0MyA5TDM0IDIyUTIxIDIwIDE1IDM5WiIvPgogIDxwYXRoIGZpbGw9IiMxMmJiYTEiIGQ9Ik0xOCAzOVEyNiAyMiA0MyAyM0wzMyAzOFoiLz4KPC9zdmc+",
@@ -234,6 +273,19 @@
       ],
       "accountDriver": "web",
       "license": "MIT",
+      "mediaHosts": [
+        "media.flowmusic.app",
+        "*.flowmusic.app",
+        "*.googleusercontent.com",
+        "storage.googleapis.com"
+      ],
+      "accountPrompt": {
+        "title": "添加 Google 账号",
+        "identifierLabel": "Google 邮箱（可选备注）",
+        "identifierPlaceholder": "name@gmail.com",
+        "syncLabel": "已登录，同步中…"
+      },
+      "identityMissingHint": "未识别当前 Google 邮箱",
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iI2FiNWNjZiIgZD0iTTE4IDExIDQwIDZWMzJhOCA3IDAgMSAxLTUtN1YxNUwyMiAxOFYzNmE4IDcgMCAxIDEtNS03WiIvPgo8L3N2Zz4=",
@@ -292,6 +344,19 @@
       ],
       "accountDriver": "web",
       "license": "MIT",
+      "mediaHosts": [
+        "*.googleusercontent.com",
+        "contribution-rt.usercontent.google.com",
+        "*.google.com",
+        "storage.googleapis.com"
+      ],
+      "accountPrompt": {
+        "title": "添加 Google 账号",
+        "identifierLabel": "Google 邮箱（可选备注）",
+        "identifierPlaceholder": "name@gmail.com",
+        "syncLabel": "已登录，同步中…"
+      },
+      "identityMissingHint": "未识别当前 Google 邮箱",
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdlbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmYTc2NjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM1Mzc0ZjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRiZGFmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBmaWxsPSJ1cmwoI2dlbSkiIGQ9Ik0yNCAyUTI3IDIxIDQ2IDI0IDI3IDI3IDI0IDQ2IDIxIDI3IDIgMjQgMjEgMjEgMjQgMiIvPgo8L3N2Zz4=",
@@ -343,6 +408,12 @@
       ],
       "accountDriver": "web",
       "license": "MIT",
+      "mediaHosts": [
+        "assets.grok.com",
+        "*.grok.com",
+        "*.x.ai"
+      ],
+      "identityMissingHint": "未识别当前 Grok 账号",
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxODE4MWIiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI1IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmNGY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNTggMTgiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAyMyAyNSkiLz4KICA8cGF0aCBmaWxsPSIjZjRmNGY1IiBkPSJNMzkgOSAyNS41IDI4IDE4IDMwLjVaIi8+Cjwvc3ZnPg==",
@@ -396,6 +467,7 @@
         "upstream.mjs",
         "video.mjs"
       ],
+      "codePlugin": true,
       "family": "Grok",
       "summary": "使用 Grok Build OAuth 订阅进行文本对话、Imagine 生图/改图与 Imagine 1.5 视频生成，按账号实时发现可用模型。",
       "capabilities": [
@@ -405,6 +477,12 @@
       ],
       "accountDriver": "device-oauth",
       "license": "MIT",
+      "mediaHosts": [
+        "*.x.ai",
+        "*.grok.com",
+        "assets.grok.com"
+      ],
+      "identityMissingHint": "未识别当前 Grok Build 账号",
       "permissions": {
         "network": [
           "auth.x.ai",
@@ -458,6 +536,13 @@
       ],
       "accountDriver": "web",
       "license": "MIT",
+      "mediaHosts": [
+        "muse.ai",
+        "*.muse.ai",
+        "*.fbcdn.net",
+        "*.cdninstagram.com"
+      ],
+      "identityMissingHint": "未识别当前 Muse 助手",
       "permissions": {
         "network": [
           "muse.ai"
@@ -510,6 +595,19 @@
       "accountDriver": "web",
       "license": "MIT",
       "riskNote": "需打开 Vids 文档编辑页",
+      "mediaHosts": [
+        "*.googleusercontent.com",
+        "contribution-rt.usercontent.google.com",
+        "*.google.com",
+        "storage.googleapis.com"
+      ],
+      "accountPrompt": {
+        "title": "添加 Google 账号",
+        "identifierLabel": "Google 邮箱（可选备注）",
+        "identifierPlaceholder": "name@gmail.com",
+        "syncLabel": "已登录，同步中…"
+      },
+      "identityMissingHint": "未识别当前 Google 邮箱",
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iIzE3YWY4OSIvPgogIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMCAxNiAzMyAyNCAyMCAzMloiLz4KPC9zdmc+",
@@ -567,6 +665,7 @@
         "runner.mjs",
         "ssh-askpass.mjs"
       ],
+      "codePlugin": true,
       "family": "AutoDL",
       "summary": "调度 AutoDL GPU 实例，使用常驻 ComfyUI 进行图像编辑与异步视频生成。",
       "capabilities": [
@@ -576,6 +675,12 @@
       "accountDriver": "api-key",
       "license": "MIT",
       "riskNote": "唤醒及新建会计费，关机后存储仍可能收费",
+      "creditsDisplay": {
+        "label": "余额",
+        "unit": "元",
+        "currency": "¥"
+      },
+      "identityMissingHint": "未识别当前 AutoDL 账号",
       "permissions": {
         "network": [
           "api.autodl.com",
@@ -638,6 +743,7 @@
         "package.json",
         "prism-plugin.json"
       ],
+      "codePlugin": true,
       "family": "面板扩展",
       "summary": "工作台动态配额雷达：实时统计卡、巡检表格，动作写入私有存储后刷新。",
       "panel": {
@@ -811,6 +917,7 @@
         "package.json",
         "prism-plugin.json"
       ],
+      "codePlugin": true,
       "family": "中间件扩展",
       "summary": "记录脱敏请求审计，并在任务失败时写入受控告警事件。",
       "middleware": {
