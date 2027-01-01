@@ -1,23 +1,23 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T06:58:36.284Z",
+  "generatedAt": "2027-01-01T07:34:16.578Z",
   "official": [
     {
       "id": "aistudio",
       "name": "AI Studio",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "packageName": "@prismgate/plugin-aistudio",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-aistudio#7c737988fcc5e438b2c11c92d292c46be46b70f9",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-aistudio#eedf5c67adffc79058832bf6b7ef182b237e3242",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-aistudio",
       "fullName": "prismgate-dev/prismgate-plugin-aistudio",
       "defaultBranch": "main",
-      "commit": "7c737988fcc5e438b2c11c92d292c46be46b70f9",
-      "bundleSha256": "9d69500255a32f9afaceccf8ae79fa7cf6d18394dccf7f30dbe4edcd3fa2d454",
+      "commit": "eedf5c67adffc79058832bf6b7ef182b237e3242",
+      "bundleSha256": "6c5ed886ddfb2f1ddef3ab757f0c80cee69ffc405110e11b635d7b19bfd2900a",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -46,7 +46,10 @@
           "aistudio.google.com",
           "*.googleapis.com",
           "accounts.google.com",
-          "one.google.com"
+          "one.google.com",
+          "alkalimakersuite-pa.clients6.google.com",
+          "waa-pa.clients6.google.com",
+          "www.google.com"
         ],
         "cli": [
           "chrome"
@@ -57,48 +60,29 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA3OGU5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMzYiIGhlaWdodD0iMjkiIHJ4PSI3Ii8+CiAgICA8cGF0aCBkPSJtMTUgMTkgNiA1LTYgNW0xMCAwaDgiLz4KICA8L2c+Cjwvc3ZnPg==",
-      "recentChangelog": "## [1.0.1] - 2027-01-01\n\n- 请求因限流或模型权限不足被拒时，按模型冷却当前账号并支持自动切换账号，新增故障转移契约测试。\n\n## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持 Google AI Studio 网页订阅与开发者 API Key 双通道隔离执行，覆盖对话、生图、语音合成、音频转写、视频与音乐生成。\n- 内置 `chrome-driver.mjs` 与 `waa-bridge.mjs` 离屏浏览器驱动桥接模块。",
+      "recentChangelog": "## 1.0.2\n\n- 配置生成通道和默认 TTS 音色。\n\n## [1.0.1] - 2027-01-01\n\n- 请求因限流或模型权限不足被拒时，按模型冷却当前账号并支持自动切换账号，新增故障转移契约测试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:52:33Z",
+      "updatedAt": "2027-01-01T07:33:06Z",
       "security": {
-        "level": "warn",
-        "findings": [
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"alkalimakersuite-pa.clients6.google.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"waa-pa.clients6.google.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"www.google.com\" is not declared in permissions.network"
-          }
-        ]
+        "level": "pass",
+        "findings": []
       }
     },
     {
       "id": "colab",
       "name": "Google Colab",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "packageName": "@prismgate/plugin-colab",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#651b57dc419cf41241aa9ab2b55bf1497ed1292e",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#cbb241413f4de10e5199a5b7937679b62f03588c",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-colab",
       "fullName": "prismgate-dev/prismgate-plugin-colab",
       "defaultBranch": "main",
-      "commit": "651b57dc419cf41241aa9ab2b55bf1497ed1292e",
-      "bundleSha256": "fc0ee21b2035bcaa3e43134a262e97dd49f6c156a7155530b74cf203404eaed7",
+      "commit": "cbb241413f4de10e5199a5b7937679b62f03588c",
+      "bundleSha256": "79aecc4c0cfe5877dd9e18081bc35dfdd868fcbdb2f6cb98f1ca637b58976aab",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -163,9 +147,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIyIDE3YTggOCAwIDEgMCAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZTg3MTBhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2IDE3YTggOCAwIDEgMSAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIwIDE3bDggMTQiLz4KICA8cGF0aCBzdHJva2U9IiNlODcxMGEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMjggMTdsLTggMTQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.0.4\n\n- 补充多账号故障转移信号和契约测试。\n\n## [1.0.3] - 2027-01-01\n\n- 网关仅提供 12 个 CPU/T4 配方，移除 talking-minimax-h3，保留独立的 MiniMax-H3 A100 网页 Notebook 引导。",
+      "recentChangelog": "## 1.0.5\n\n- 配置同账号运行时复用和插件会话的空闲回收时间。\n\n## 1.0.4\n\n- 补充多账号故障转移信号和契约测试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:51:09Z",
+      "updatedAt": "2027-01-01T07:33:06Z",
       "security": {
         "level": "pass",
         "findings": []
@@ -174,18 +158,18 @@
     {
       "id": "flow",
       "name": "Flow",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "packageName": "@prismgate/plugin-flow",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#4ee68ba519f269ad4f160527d8d0546afb4e0ac2",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#f13eecbd979fc6d991a6bae69a18560a05814520",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-flow",
       "fullName": "prismgate-dev/prismgate-plugin-flow",
       "defaultBranch": "main",
-      "commit": "4ee68ba519f269ad4f160527d8d0546afb4e0ac2",
-      "bundleSha256": "3509527913f1dadedd9b13ddb4b26ed1c78939bf89ac4a934fd544db7a354a82",
+      "commit": "f13eecbd979fc6d991a6bae69a18560a05814520",
+      "bundleSha256": "db57161bc6b496d92f72e4d74afd87010f2b308f82f0d2321d6b873d491bc120",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -206,9 +190,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzQyODVmNCIgZD0iTTUgMzdRMTggNSA0MyA5TDM0IDIyUTIxIDIwIDE1IDM5WiIvPgogIDxwYXRoIGZpbGw9IiMxMmJiYTEiIGQ9Ik0xOCAzOVEyNiAyMiA0MyAyM0wzMyAzOFoiLz4KPC9zdmc+",
-      "recentChangelog": "## [1.0.2] - 2027-01-01\n\n- 请求因限流被拒时，按模型冷却当前账号并支持自动切换账号，新增故障转移契约测试。\n\n## [1.0.1] - 2027-01-01\n\n- 实时确认 Flow 积分为正后，将模型标记为 live，修复可用账号被拒绝调用（403）的问题。",
+      "recentChangelog": "## 1.0.3\n\n- 配置图像和视频的默认画幅。\n\n## [1.0.2] - 2027-01-01\n\n- 请求因限流被拒时，按模型冷却当前账号并支持自动切换账号，新增故障转移契约测试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:52:33Z",
+      "updatedAt": "2027-01-01T07:33:06Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -224,18 +208,18 @@
     {
       "id": "flowmusic",
       "name": "Flow Music",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "packageName": "@prismgate/plugin-flowmusic",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic#c87838368a6d7e38edb2cf28d02d72bc01af48db",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic#9d8549f1bdc2a05f2dc18c214f9d166a38f9334c",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-flowmusic",
       "fullName": "prismgate-dev/prismgate-plugin-flowmusic",
       "defaultBranch": "main",
-      "commit": "c87838368a6d7e38edb2cf28d02d72bc01af48db",
-      "bundleSha256": "6941198fd801c8ed8ea57193f9710ee54cfa3df4fa56feb159173739770241ee",
+      "commit": "9d8549f1bdc2a05f2dc18c214f9d166a38f9334c",
+      "bundleSha256": "243d44647856843ef7fd12d02e9a533fad94cad22728e8ecadadfcc2d6a34941",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -255,9 +239,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iI2FiNWNjZiIgZD0iTTE4IDExIDQwIDZWMzJhOCA3IDAgMSAxLTUtN1YxNUwyMiAxOFYzNmE4IDcgMCAxIDEtNS03WiIvPgo8L3N2Zz4=",
-      "recentChangelog": "## [1.0.2] - 2027-01-01\n\n- 请求因限流被拒时，按模型冷却当前账号并支持自动切换账号，新增故障转移契约测试。\n\n## [1.0.1] - 2027-01-01\n\n- 启用 SDK 的 Google 身份识别，读取并缓存脱敏身份。",
+      "recentChangelog": "## 1.0.3\n\n- 增加默认纯音乐选项，并保留请求对 instrumental 的覆盖。\n\n## [1.0.2] - 2027-01-01\n\n- 请求因限流被拒时，按模型冷却当前账号并支持自动切换账号，新增故障转移契约测试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:52:33Z",
+      "updatedAt": "2027-01-01T07:33:06Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -331,18 +315,18 @@
     {
       "id": "grok",
       "name": "Grok Web",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "packageName": "@prismgate/plugin-grok",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-web#5f1770e49b1ec96be9e15c021a2942b857bbd14d",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-web#e2262a233f93a7dd663180899d12ac4083b1720f",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-web",
       "fullName": "prismgate-dev/prismgate-plugin-grok-web",
       "defaultBranch": "main",
-      "commit": "5f1770e49b1ec96be9e15c021a2942b857bbd14d",
-      "bundleSha256": "5585d6f74c44604ffe29d88ca1a87b56dc8c0f075d43030ee4178632246008b9",
+      "commit": "e2262a233f93a7dd663180899d12ac4083b1720f",
+      "bundleSha256": "282213b911d45b4819f9d6eaac3a22f4a3c375a35f3b326356564e232d9ca00c",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -364,9 +348,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxODE4MWIiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI1IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmNGY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNTggMTgiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAyMyAyNSkiLz4KICA8cGF0aCBmaWxsPSIjZjRmNGY1IiBkPSJNMzkgOSAyNS41IDI4IDE4IDMwLjVaIi8+Cjwvc3ZnPg==",
-      "recentChangelog": "## [1.1.0] - 2027-01-01\n\n- 插件更名为 Grok Web，沿用原有账号、登录态和路由。Device OAuth 通道由独立的 Grok Build 插件提供。\n- 生图回退未出图且额度耗尽、视频仅返回占位文本或限流时，通知网关切换账号，按模型冷却 5 分钟。\n- 对话限流返回可重试的 429 响应，建议 1 分钟后重试。\n\n## [1.0.2] - 2027-01-01\n\n- 视频生成改用 imagine-video-gen，按提示词、画幅、时长和分辨率提交文生视频请求。\n- Imagine 生图先重置会话，再发送请求 ID、画幅、质量模式和生成数量。\n- 对话回退启用生图工具，识别流式图片地址并与最终结果去重。",
+      "recentChangelog": "## 1.1.1\n\n- 配置 Imagine 默认画幅、生图数量、视频时长和生图 NSFW 选项。\n\n## [1.1.0] - 2027-01-01\n\n- 插件更名为 Grok Web，沿用原有账号、登录态和路由。Device OAuth 通道由独立的 Grok Build 插件提供。\n- 生图回退未出图且额度耗尽、视频仅返回占位文本或限流时，通知网关切换账号，按模型冷却 5 分钟。\n- 对话限流返回可重试的 429 响应，建议 1 分钟后重试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:43:08Z",
+      "updatedAt": "2027-01-01T07:33:06Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -388,18 +372,18 @@
     {
       "id": "grok-build",
       "name": "Grok Build",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "packageName": "@prismgate/plugin-grok-build",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#2cc92242ea8df32a94f47183f133e2103f3eac8f",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#f01bcdcfebd274ccd29e920dacda9bec5a020a33",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-build",
       "fullName": "prismgate-dev/prismgate-plugin-grok-build",
       "defaultBranch": "main",
-      "commit": "2cc92242ea8df32a94f47183f133e2103f3eac8f",
-      "bundleSha256": "b6933c8aaca5432fe60dfad7db0c48588aa89d8392ad45e08c3112860c47d28c",
+      "commit": "f01bcdcfebd274ccd29e920dacda9bec5a020a33",
+      "bundleSha256": "a9783c9ecac015055e0ad29d594e7ce540de48258e35a770cd25e62b35b8b3b2",
       "files": [
         "CHANGELOG.md",
         "LICENSE.md",
@@ -419,7 +403,7 @@
         "text",
         "video"
       ],
-      "accountDriver": "api-key",
+      "accountDriver": "device-oauth",
       "license": "MIT",
       "permissions": {
         "network": [
@@ -432,9 +416,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzExMTgyNyIgZD0iTTkgM2g0Nmw2IDZ2NDZsLTYgNkg5bC02LTZWOXoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1ZWVhZDQiIHN0cm9rZS13aWR0aD0iNCIgZD0ibTE3IDIxIDExIDExLTExIDExbTE2IDBoMTUiLz4KICA8cGF0aCBmaWxsPSIjZmJiZjI0IiBkPSJNNDAgMTRoMTB2MTBoLTR2LTZoLTZ6Ii8+Cjwvc3ZnPg==",
-      "recentChangelog": "## 1.0.0\n\n- 支持 Grok Build Device OAuth 凭证导入、自动刷新和按账号保存轮换结果。\n- 逐账号发现已授予的文本及视频模型。HTTP 429 和已识别的周额度限制交由宿主切换候选账号。\n- 支持对话 JSON 和 SSE 格式，以及 Imagine 1.5 异步视频提交、查询和结果回收。",
+      "recentChangelog": "## 1.1.0\n\n- 接入 PrismGate 原生设备授权，浏览器确认后自动保存账号，支持等待、降频、过期和拒绝状态。\n- 保留手动导入凭证和已有账号，沿用多账号独立刷新与轮换存储。\n\n## 1.0.0\n\n- 支持 Grok Build Device OAuth 凭证导入、自动刷新和按账号保存轮换结果。\n- 逐账号发现已授予的文本及视频模型。HTTP 429 和已识别的周额度限制交由宿主切换候选账号。\n- 支持对话 JSON 和 SSE 格式，以及 Imagine 1.5 异步视频提交、查询和结果回收。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:53:32Z",
+      "updatedAt": "2027-01-01T07:27:02Z",
       "security": {
         "level": "pass",
         "findings": []
@@ -443,18 +427,18 @@
     {
       "id": "muse",
       "name": "Muse",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#f377182fdc13467baca1da29ffc294f71cf940c3",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#b1dc2a88b285460a871a516e2fb6cc1375a517aa",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "f377182fdc13467baca1da29ffc294f71cf940c3",
-      "bundleSha256": "353d210ab752ac4588d679f76c66c21fbb9d1f51f2fccb05e92cd7b8501c0812",
+      "commit": "b1dc2a88b285460a871a516e2fb6cc1375a517aa",
+      "bundleSha256": "48c9db246e85293e3766b12a82f7179f222700135beaec1629f6e9350a5ad696",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -477,9 +461,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.0.5\n\n- 补充多账号故障转移信号和契约测试。\n\n## [1.0.4] - 2027-01-01\n\n- 被动探测未确认登录时，主动加载 Muse 页面并短暂等待账号控件，修复模型权限一直未知的问题。检测到登录失效或安全验证时仍立即中止。",
+      "recentChangelog": "## 1.0.6\n\n- 配置视频生成的轮询超时。\n\n## 1.0.5\n\n- 补充多账号故障转移信号和契约测试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T06:51:09Z",
+      "updatedAt": "2027-01-01T07:33:06Z",
       "security": {
         "level": "warn",
         "findings": [
