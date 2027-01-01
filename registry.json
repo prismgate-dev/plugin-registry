@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T14:05:02.306Z",
+  "generatedAt": "2027-01-01T14:11:47.828Z",
   "official": [
     {
       "id": "aistudio",
@@ -71,18 +71,18 @@
     {
       "id": "colab",
       "name": "Google Colab",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "packageName": "@prismgate/plugin-colab",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#7647d93c33ce5a42f502466e3557bb757af8e2b0",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#044458087ea76d3dfbe60ea8e36cad0476853fdf",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-colab",
       "fullName": "prismgate-dev/prismgate-plugin-colab",
       "defaultBranch": "main",
-      "commit": "7647d93c33ce5a42f502466e3557bb757af8e2b0",
-      "bundleSha256": "f64b72dab58fb1deba27dd32655ef25f4d21a2807e3e398ac9e40ab96f7c137d",
+      "commit": "044458087ea76d3dfbe60ea8e36cad0476853fdf",
+      "bundleSha256": "8cc509de7e3a29933172b6e8177f1361bc937a7138dfee4594ba08e16c334c5b",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -145,9 +145,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIyIDE3YTggOCAwIDEgMCAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZTg3MTBhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2IDE3YTggOCAwIDEgMSAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIwIDE3bDggMTQiLz4KICA8cGF0aCBzdHJva2U9IiNlODcxMGEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMjggMTdsLTggMTQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.3.1\n\n- 清单声明 `mediaHosts`、`accountPrompt` 与 `identityMissingHint`，供宿主鉴权预览与 Google 登录引导使用。\n\n## 1.3.0\n\n- 原子模型声明 `badge`、`offlineGuide` 与 `canTestWhenOffline`，保留 A100 Notebook 引导与三个原子模型。\n- 账号权益补充通用 `metrics`，同时保留 `computeUnits` / `unitsPerHour`。\n- 配置读取优先使用 `ctx.config.get()`，并兼容旧的 `ctx.store`。",
+      "recentChangelog": "## 1.3.2\n\n- 将 `whisper-large-v3-turbo` 的模型分类从 `audio` 改为 `transcribe`，清单能力同步声明 `transcribe`。\n\n## 1.3.1\n\n- 清单声明 `mediaHosts`、`accountPrompt` 与 `identityMissingHint`，供宿主鉴权预览与 Google 登录引导使用。",
       "stars": 0,
-      "updatedAt": "2027-01-01T14:03:03Z",
+      "updatedAt": "2027-01-01T14:10:33Z",
       "security": {
         "level": "pass",
         "findings": []
