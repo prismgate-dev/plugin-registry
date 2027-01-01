@@ -26,7 +26,7 @@ const ENV_PATTERN = /^[A-Z][A-Z0-9_]{1,63}$/;
 const VERSION_ARG_PATTERN = /^[A-Za-z0-9._:/-]{1,40}$/;
 const PACKAGE_NAME_PATTERN = /^(?:@[a-z0-9][a-z0-9._-]{0,63}\/)?[A-Za-z0-9][A-Za-z0-9._-]{0,100}$/;
 
-const ALLOWED_CAPABILITIES = ['text', 'image', 'video', 'music', 'speech', 'audio', 'web', 'build'];
+const ALLOWED_CAPABILITIES = ['text', 'image', 'video', 'music', 'speech', 'audio', 'transcribe', 'web', 'build'];
 const ALLOWED_PLUGIN_KINDS = new Set(['provider', 'theme', 'middleware', 'panel']);
 const INSTALL_MANAGERS = new Set(['pip', 'npm', 'uv']);
 const REGISTRY_TYPES = new Set(['pypi', 'npm']);
@@ -104,11 +104,13 @@ async function fetchGitHubJson(apiPath) {
 // --- Validation helpers (matching PrismGate packages/plugin-sdk/validation.mjs) ---
 
 function isCodeManifest(m) {
+  if (m?.pluginKind === 'middleware' || m?.pluginKind === 'panel') return m.entry === 'index.mjs';
+  if (m?.pluginKind && m.pluginKind !== 'provider') return false;
   return (
     typeof m?.entry === 'string' &&
     /^[a-zA-Z0-9_-]+\.m?js$/.test(m.entry) &&
     m.adapter === m.id &&
-    ['web', 'web+api-key'].includes(m.accountDriver)
+    (m.accountDriver === undefined || ['web', 'web+api-key', 'api-key', 'device-oauth'].includes(m.accountDriver))
   );
 }
 
@@ -118,7 +120,7 @@ function safeFile(name) {
   const parts = name.split('/');
   if (parts.length > 3) return false;
   const file = parts[parts.length - 1];
-  if (!/^[a-z0-9][a-z0-9_.-]*\.(?:mjs|js|cjs|json|md|svg|css|ipynb)$/i.test(file) || RESERVED_SEG.test(file)) return false;
+  if (!/^[a-z0-9][a-z0-9_.-]*\.(?:mjs|json|md|svg|ipynb)$/i.test(file) || RESERVED_SEG.test(file)) return false;
   for (let i = 0; i < parts.length - 1; i++) {
     const seg = parts[i];
     if (!/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(seg) || seg.toLowerCase() === 'node_modules' || RESERVED_SEG.test(seg)) {
@@ -182,6 +184,162 @@ function isSafePackageName(raw) {
 
 function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+const SYSTEM_EVENTS = Object.freeze([
+  'account.changed', 'quota.changed', 'task.started', 'task.finished', 'task.failed', 'theme.changed', 'plugin.lifecycle',
+]);
+const DEPENDENCY_FIELDS = ['provides', 'requires', 'optionalDependencies'];
+const ACCOUNT_PROMPT_KEYS = ['title', 'identifierLabel', 'identifierPlaceholder', 'syncLabel'];
+const CREDITS_DISPLAY_KEYS = ['label', 'unit', 'currency'];
+
+function optionalText(value, field, max) {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > max) {
+    throw new Error(`Invalid manifest field ${field}`);
+  }
+  return value.trim();
+}
+
+function validateNames(names, field) {
+  if (
+    !Array.isArray(names) ||
+    names.length > 128 ||
+    new Set(names).size !== names.length ||
+    names.some((name) => typeof name !== 'string' || !name || name.length > 128 || /[\s\0]/.test(name))
+  ) {
+    throw new Error(`Invalid plugin ${field}`);
+  }
+}
+
+function validateContributions(value) {
+  if (!isPlainObject(value) || Object.keys(value).some((key) =>
+    !['views', 'commands', 'settings', 'events', 'mediaResolvers'].includes(key))) {
+    throw new Error('Invalid contributes declaration');
+  }
+  for (const [key, fields] of [
+    ['views', ['icon', 'placement', 'order']],
+    ['commands', ['category', 'shortcut', 'description', 'keywords', 'pageKey', 'panelId', 'actionId']],
+  ]) {
+    const items = value[key];
+    if (items === undefined) continue;
+    if (!Array.isArray(items)) throw new Error(`contributes.${key} must be an array`);
+    validateNames(items.map((item) => item?.id), `contributes.${key}.id`);
+    for (const item of items) {
+      if (
+        !isPlainObject(item) ||
+        !/^[a-zA-Z][\w.-]*$/.test(item.id) ||
+        !optionalText(item.title, key + '.title', 128) ||
+        Object.keys(item).some((k) => !['id', 'title', ...fields].includes(k))
+      ) {
+        throw new Error(`Invalid contributes.${key} declaration`);
+      }
+      for (const field of fields) {
+        if (field === 'order') {
+          if (item.order !== undefined && !Number.isFinite(item.order)) {
+            throw new Error('View order must be a finite number');
+          }
+        } else if (field === 'keywords') {
+          if (item.keywords !== undefined) validateNames(item.keywords, 'contributes.commands.keywords');
+        } else {
+          optionalText(item[field], key + '.' + field, 512);
+        }
+      }
+    }
+  }
+  if (value.mediaResolvers !== undefined) validateNames(value.mediaResolvers, 'contributes.mediaResolvers');
+  if (value.events !== undefined) {
+    validateNames(value.events, 'contributes.events');
+    if (value.events.some((name) => !SYSTEM_EVENTS.includes(name))) {
+      throw new Error('contributes.events contains unknown system events');
+    }
+  }
+  return value;
+}
+
+function validateAccountPrompt(raw) {
+  if (raw === undefined) return undefined;
+  if (!isPlainObject(raw) || Object.keys(raw).some((k) => !ACCOUNT_PROMPT_KEYS.includes(k))) {
+    throw new Error('Invalid accountPrompt declaration');
+  }
+  const out = {};
+  for (const key of ACCOUNT_PROMPT_KEYS) {
+    const value = optionalText(raw[key], 'accountPrompt.' + key, key === 'identifierPlaceholder' ? 120 : 64);
+    if (value) out[key] = value;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+function validateCreditsDisplay(raw) {
+  if (raw === undefined) return undefined;
+  if (!isPlainObject(raw) || Object.keys(raw).some((k) => !CREDITS_DISPLAY_KEYS.includes(k))) {
+    throw new Error('Invalid creditsDisplay declaration');
+  }
+  const out = {};
+  for (const key of CREDITS_DISPLAY_KEYS) {
+    const value = optionalText(raw[key], 'creditsDisplay.' + key, 24);
+    if (value) out[key] = value;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+function validateIdentityMissingHint(raw) {
+  return optionalText(raw, 'identityMissingHint', 200);
+}
+
+function validatePanelIcon(raw) {
+  if (raw === undefined) return undefined;
+  if (typeof raw !== 'string' || !/^[a-z0-9./_-]{1,64}$/i.test(raw.trim())) {
+    throw new Error('Invalid panelIcon');
+  }
+  return raw.trim();
+}
+
+function validateMinHostVersion(value) {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== 'string' || !HOST_VERSION_RE.test(value.trim())) {
+    throw new Error('Invalid minHostVersion');
+  }
+  return value.trim();
+}
+
+function normalizeCapabilities(raw) {
+  if (!Array.isArray(raw)) return [];
+  const capabilities = [];
+  for (const item of raw) {
+    if (typeof item !== 'string' || !ALLOWED_CAPABILITIES.includes(item)) {
+      throw new Error(`Unsupported capability: ${String(item)}`);
+    }
+    if (!capabilities.includes(item)) capabilities.push(item);
+  }
+  return capabilities;
+}
+
+/** Copy SDK-declared catalog fields so they are neither dropped nor silently ignored. */
+function extractCatalogManifestFields(manifest) {
+  const out = {};
+  for (const field of DEPENDENCY_FIELDS) {
+    if (manifest[field] === undefined) continue;
+    validateNames(manifest[field], field);
+    out[field] = manifest[field];
+  }
+  if (manifest.contributes !== undefined) {
+    out.contributes = validateContributions(manifest.contributes);
+  }
+  if (manifest.mediaHosts !== undefined) {
+    out.mediaHosts = validatePermissions({ network: manifest.mediaHosts }).network;
+  }
+  const accountPrompt = validateAccountPrompt(manifest.accountPrompt);
+  const identityMissingHint = validateIdentityMissingHint(manifest.identityMissingHint);
+  const creditsDisplay = validateCreditsDisplay(manifest.creditsDisplay);
+  const panelIcon = validatePanelIcon(manifest.panelIcon);
+  const minHostVersion = validateMinHostVersion(manifest.minHostVersion);
+  if (accountPrompt) out.accountPrompt = accountPrompt;
+  if (identityMissingHint) out.identityMissingHint = identityMissingHint;
+  if (creditsDisplay) out.creditsDisplay = creditsDisplay;
+  if (panelIcon) out.panelIcon = panelIcon;
+  if (minHostVersion) out.minHostVersion = minHostVersion;
+  return out;
 }
 
 /** Host / SDK use pluginKind; older manifests may still declare pluginType. */
@@ -446,6 +604,15 @@ function hasModuleImport(code, moduleNames) {
   return re.test(code);
 }
 
+export {
+  ALLOWED_CAPABILITIES,
+  bundleDigest,
+  extractCatalogManifestFields,
+  isCodeManifest,
+  normalizeCapabilities,
+  safeFile,
+};
+
 export function scanSecurity(files, manifest) {
   const findings = [];
   const permissions = manifest?.permissions || {};
@@ -631,20 +798,15 @@ async function inspectRepository(repo, tier) {
   const pluginKind = resolvePluginKind(manifest);
   const pluginType = pluginKind;
 
-  const capabilities = Array.isArray(manifest.capabilities)
-    ? Array.from(new Set(manifest.capabilities.filter((c) => typeof c === 'string' && ALLOWED_CAPABILITIES.includes(c))))
-    : [];
+  const capabilities = manifest.capabilities === undefined ? [] : normalizeCapabilities(manifest.capabilities);
   if (pluginKind === 'provider' && capabilities.length === 0) {
     throw new Error(`Provider plugin ${fullName} has no valid capabilities`);
   }
 
-  const rawMinHost =
-    typeof manifest.minHostVersion === 'string'
-      ? manifest.minHostVersion.trim()
-      : typeof pkg.prismGate?.minHostVersion === 'string'
-        ? pkg.prismGate.minHostVersion.trim()
-        : undefined;
-  const minHostVersion = rawMinHost && HOST_VERSION_RE.test(rawMinHost) ? rawMinHost : undefined;
+  const catalogFields = extractCatalogManifestFields(manifest);
+  const minHostVersion =
+    catalogFields.minHostVersion ||
+    (typeof pkg.prismGate?.minHostVersion === 'string' ? validateMinHostVersion(pkg.prismGate.minHostVersion) : undefined);
 
   const permissions = validatePermissions(manifest.permissions);
   const prerequisites = validatePrerequisites(manifest.prerequisites);
@@ -725,6 +887,15 @@ async function inspectRepository(repo, tier) {
       ? { riskNote: manifest.riskNote.trim().slice(0, 48) }
       : {}),
     ...(minHostVersion ? { minHostVersion } : {}),
+    ...(catalogFields.contributes ? { contributes: catalogFields.contributes } : {}),
+    ...(catalogFields.provides ? { provides: catalogFields.provides } : {}),
+    ...(catalogFields.requires ? { requires: catalogFields.requires } : {}),
+    ...(catalogFields.optionalDependencies ? { optionalDependencies: catalogFields.optionalDependencies } : {}),
+    ...(catalogFields.mediaHosts ? { mediaHosts: catalogFields.mediaHosts } : {}),
+    ...(catalogFields.accountPrompt ? { accountPrompt: catalogFields.accountPrompt } : {}),
+    ...(catalogFields.creditsDisplay ? { creditsDisplay: catalogFields.creditsDisplay } : {}),
+    ...(catalogFields.identityMissingHint ? { identityMissingHint: catalogFields.identityMissingHint } : {}),
+    ...(catalogFields.panelIcon ? { panelIcon: catalogFields.panelIcon } : {}),
     ...(permissions ? { permissions } : {}),
     ...(prerequisites ? { prerequisites } : {}),
     author: String(repo.owner?.login || pkg.author || '').trim(),
@@ -1113,7 +1284,19 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error('[build-registry] Fatal error:', err);
-  process.exit(1);
-});
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return path.resolve(entry) === path.resolve(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
+  main().catch((err) => {
+    console.error('[build-registry] Fatal error:', err);
+    process.exit(1);
+  });
+}
