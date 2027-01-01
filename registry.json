@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T10:35:24.699Z",
+  "generatedAt": "2027-01-01T10:58:28.967Z",
   "official": [
     {
       "id": "aistudio",
@@ -427,18 +427,18 @@
     {
       "id": "muse",
       "name": "Muse",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#b1dc2a88b285460a871a516e2fb6cc1375a517aa",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#ce534aa2e20edfadfa61e68f9f13d829346798cd",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "b1dc2a88b285460a871a516e2fb6cc1375a517aa",
-      "bundleSha256": "48c9db246e85293e3766b12a82f7179f222700135beaec1629f6e9350a5ad696",
+      "commit": "ce534aa2e20edfadfa61e68f9f13d829346798cd",
+      "bundleSha256": "363135afdd9f12c2d495a3999ab55f6670c84795532cd959fce726c690cc2e94",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -461,9 +461,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.0.6\n\n- 配置视频生成的轮询超时。\n\n## 1.0.5\n\n- 补充多账号故障转移信号和契约测试。",
+      "recentChangelog": "## 1.1.0\n\n- 登录、刷新和保活时先读取页面注入的账号状态和可见用量面板，缺失时后台直开设置页，最多轮询 8 秒。\n- 支持中英文套餐、周额度小数、Tokens 余额与消耗、重置时间。按网页账号统计本地成功对话、图片和视频次数。\n- 保留原有模型、登录凭据、视频超时配置和多账号故障转移行为。\n\n## 1.0.6\n\n- 配置视频生成的轮询超时。",
       "stars": 0,
-      "updatedAt": "2027-01-01T07:33:06Z",
+      "updatedAt": "2027-01-01T10:57:28Z",
       "security": {
         "level": "warn",
         "findings": [
