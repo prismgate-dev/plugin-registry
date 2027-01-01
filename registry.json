@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T23:23:39.832Z",
+  "generatedAt": "2027-01-01T23:47:03.534Z",
   "official": [
     {
       "id": "aistudio",
@@ -82,18 +82,18 @@
     {
       "id": "colab",
       "name": "Google Colab",
-      "version": "1.3.2",
+      "version": "1.3.4",
       "packageName": "@prismgate/plugin-colab",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#044458087ea76d3dfbe60ea8e36cad0476853fdf",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#bc12ecad1bc18cd58ea6ec2ff3c33b22bda1c8cb",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-colab",
       "fullName": "prismgate-dev/prismgate-plugin-colab",
       "defaultBranch": "main",
-      "commit": "044458087ea76d3dfbe60ea8e36cad0476853fdf",
-      "bundleSha256": "8cc509de7e3a29933172b6e8177f1361bc937a7138dfee4594ba08e16c334c5b",
+      "commit": "bc12ecad1bc18cd58ea6ec2ff3c33b22bda1c8cb",
+      "bundleSha256": "73d6e1261a123a06b749c8b76efd0709d2c6cef416b71c554adba6009b999448",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -104,7 +104,8 @@
         "prism-plugin.json",
         "recipes.json",
         "runner.mjs",
-        "session.mjs"
+        "session.mjs",
+        "transcription-jobs.mjs"
       ],
       "codePlugin": true,
       "family": "Google",
@@ -168,9 +169,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIyIDE3YTggOCAwIDEgMCAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZTg3MTBhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2IDE3YTggOCAwIDEgMSAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIwIDE3bDggMTQiLz4KICA8cGF0aCBzdHJva2U9IiNlODcxMGEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMjggMTdsLTggMTQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.3.2\n\n- 将 `whisper-large-v3-turbo` 的模型分类从 `audio` 改为 `transcribe`，清单能力同步声明 `transcribe`。\n\n## 1.3.1\n\n- 清单声明 `mediaHosts`、`accountPrompt` 与 `identityMissingHint`，供宿主鉴权预览与 Google 登录引导使用。",
+      "recentChangelog": "## 1.3.4\n\n- 指定账号时只使用该账号已绑定且文件仍有效的 CLI 配置；未绑定会明确拒绝，不再回落到其他账号或默认 CLI。无账号的 standalone 仍可使用默认 CLI。\n- 模型清单只把已绑定且具备资格的账号列为可执行账号，避免自动选中未绑定或无资格账号。\n- 异步转写未领取结果最多保留 72 小时；首次取回后改回 30 分钟短时缓存。查询不会延长保留期。达到 128 项或 8 MiB 时优先清理已领取结果，超限和存储异常返回明确错误。字幕仍以未加密形式暂存在宿主插件私有存储，不保存原始音频和 CLI 日志。\n\n## 1.3.3\n\n- 异步转写在宿主私有存储中暂存结果，绑定账号和任务。中途退出后明确提示无法重连，避免重复提交。",
       "stars": 0,
-      "updatedAt": "2027-01-01T23:13:04Z",
+      "updatedAt": "2027-01-01T23:46:19Z",
       "security": {
         "level": "pass",
         "findings": []
@@ -378,18 +379,18 @@
     {
       "id": "grok",
       "name": "Grok Web",
-      "version": "1.2.1",
+      "version": "1.2.4",
       "packageName": "@prismgate/plugin-grok",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-web#06bf6251cc1fa56b0ae11e40125c9376ec5acf8b",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-web#a73820807f1f6ab2a1d1138872732b7d6f303e3d",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-web",
       "fullName": "prismgate-dev/prismgate-plugin-grok-web",
       "defaultBranch": "main",
-      "commit": "06bf6251cc1fa56b0ae11e40125c9376ec5acf8b",
-      "bundleSha256": "a07c075efafaa1b1815d049a61fe534e30a5362a36eaf0a0f870d00ea08e4f2e",
+      "commit": "a73820807f1f6ab2a1d1138872732b7d6f303e3d",
+      "bundleSha256": "131f8898eda299d0d266b19e14c863dc23a604e8d7db859edf2b470b273a3fad",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -414,28 +415,25 @@
         "*.x.ai"
       ],
       "identityMissingHint": "未识别当前 Grok 账号",
+      "permissions": {
+        "network": [
+          "grok.com",
+          "*.grok.com",
+          "assets.grok.com",
+          "*.x.ai"
+        ],
+        "browser": true,
+        "filesystem": "none"
+      },
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxODE4MWIiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI1IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmNGY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNTggMTgiIHRyYW5zZm9ybT0icm90YXRlKC0xNyAyMyAyNSkiLz4KICA8cGF0aCBmaWxsPSIjZjRmNGY1IiBkPSJNMzkgOSAyNS41IDI4IDE4IDMwLjVaIi8+Cjwvc3ZnPg==",
-      "recentChangelog": "## 1.2.1\n\n- 清单声明 `mediaHosts`（`assets.grok.com`、`*.grok.com`、`*.x.ai`）与 `identityMissingHint: '未识别当前 Grok 账号'`。\n\n## 1.2.0\n\n- 账户信息返回 `identityMissingHint: '未识别当前 Grok 账号'`。当前清单校验尚未接受该新字段，因此先由运行时声明。\n- 模型目录继续为每个条目显式声明 `category`（`text` / `image` / `video`）。\n- 配置优先读取 `ctx.config.get()`，没有该方法时回落 `plugin-config/grok`。\n- 文本与媒体限流均显式声明 `cooldownScope`：对话为 `model`，图像和视频保持 `model`。",
+      "recentChangelog": "## 1.2.4\n\n- 修复 Imagine 分帧先到占位地址就关闭连接、漏收同地址内联图的问题。未验证的占位地址不再提前当成片；`n=1` 时后到的同地址内联图优先返回。连接关闭或超时后仍兼容仅返回地址的结果。\n\n## 1.2.3\n\n- 修复 Imagine 将同一张图的临时地址和内联内容重复计数的问题。优先保留内联图片，避免将失效链接作为额外产物返回。",
       "stars": 0,
-      "updatedAt": "2027-01-01T23:13:08Z",
+      "updatedAt": "2027-01-01T23:46:00Z",
       "security": {
-        "level": "warn",
-        "findings": [
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"assets.grok.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"grok.com\" is not declared in permissions.network"
-          }
-        ]
+        "level": "pass",
+        "findings": []
       }
     },
     {
@@ -563,18 +561,18 @@
     {
       "id": "vids",
       "name": "Vids",
-      "version": "1.1.1",
+      "version": "1.1.3",
       "packageName": "@prismgate/plugin-vids",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#104f6ae7be0de19eb1a4ea7e7f7a0f6ebab1bbed",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#e248b52d72b7dd14b3e10f110e3ae72604227cac",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-vids",
       "fullName": "prismgate-dev/prismgate-plugin-vids",
       "defaultBranch": "main",
-      "commit": "104f6ae7be0de19eb1a4ea7e7f7a0f6ebab1bbed",
-      "bundleSha256": "f25d2ef141dca9fc139f20437efb2d5d6c9d50bc7feccff338dbd2549ac5644e",
+      "commit": "e248b52d72b7dd14b3e10f110e3ae72604227cac",
+      "bundleSha256": "873555b30da73ba31bca7931366ac8edf8fffe77ae813c5214d46065aca3a5d8",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -608,28 +606,26 @@
         "syncLabel": "已登录，同步中…"
       },
       "identityMissingHint": "未识别当前 Google 邮箱",
+      "permissions": {
+        "network": [
+          "docs.google.com",
+          "appsgenaiserver-pa.clients6.google.com",
+          "*.googleusercontent.com",
+          "contribution-rt.usercontent.google.com",
+          "storage.googleapis.com"
+        ],
+        "browser": true,
+        "filesystem": "none"
+      },
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iIzE3YWY4OSIvPgogIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMCAxNiAzMyAyNCAyMCAzMloiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.1.1\n\n- 清单声明 `mediaHosts`、`accountPrompt` 与 `identityMissingHint`，供宿主鉴权预览与 Google 登录引导使用。\n\n## 1.1.0\n\n- 配置读取优先使用 `ctx.config.get()`，并兼容旧的 `ctx.store`。\n- 保留原有模型与故障转移测试。",
+      "recentChangelog": "## 1.1.3\n\n- 图片和视频改由原账号通过网页桥取回并检查文件头，交由宿主保存。授权失效、格式不符或超出传输上限时明确提示，不重提生成请求。\n\n## 1.1.2\n\n- 声明最小 `permissions`：网页会话所需网络名单、浏览器能力，文件系统为 `none`。",
       "stars": 0,
-      "updatedAt": "2027-01-01T23:14:06Z",
+      "updatedAt": "2027-01-01T23:46:24Z",
       "security": {
-        "level": "warn",
-        "findings": [
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"appsgenaiserver-pa.clients6.google.com\" is not declared in permissions.network"
-          },
-          {
-            "severity": "medium",
-            "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"docs.google.com\" is not declared in permissions.network"
-          }
-        ]
+        "level": "pass",
+        "findings": []
       }
     }
   ],
