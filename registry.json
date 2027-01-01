@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T07:55:20.065Z",
+  "generatedAt": "2027-01-01T08:07:35.619Z",
   "official": [
     {
       "id": "aistudio",
@@ -372,18 +372,18 @@
     {
       "id": "grok-build",
       "name": "Grok Build",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "packageName": "@prismgate/plugin-grok-build",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#029c73140701a41872241de5feee19f160f19b3c",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#6d05b5088d5a718d46c316c59cb076fbf1f6cde7",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-build",
       "fullName": "prismgate-dev/prismgate-plugin-grok-build",
       "defaultBranch": "main",
-      "commit": "029c73140701a41872241de5feee19f160f19b3c",
-      "bundleSha256": "86cd7b873feec91d71b4d8a21c4532bbc5b47ae8590dc7ce328d30b04f60fc1f",
+      "commit": "6d05b5088d5a718d46c316c59cb076fbf1f6cde7",
+      "bundleSha256": "ce08d6e73eed40d542f2a83d4cab355ad581b4f341545ed10f989679943528c4",
       "files": [
         "CHANGELOG.md",
         "LICENSE.md",
@@ -418,9 +418,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzExMTgyNyIgZD0iTTkgM2g0Nmw2IDZ2NDZsLTYgNkg5bC02LTZWOXoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1ZWVhZDQiIHN0cm9rZS13aWR0aD0iNCIgZD0ibTE3IDIxIDExIDExLTExIDExbTE2IDBoMTUiLz4KICA8cGF0aCBmaWxsPSIjZmJiZjI0IiBkPSJNNDAgMTRoMTB2MTBoLTR2LTZoLTZ6Ii8+Cjwvc3ZnPg==",
-      "recentChangelog": "## 1.3.0\n- 接入 `/v1/user` 与 `/v1/billing` 接口及 JWT 订阅等级解析，自动展示账号昵称、脱敏邮箱（支持点击查看完整邮箱）、订阅档位、账期重置日与可见模型数。\n- 设备授权登录（`deviceAuthPoll`）完成后自动同步账号资料与全量多模态模型目录，未自定义名称时自动使用账号昵称。\n\n## 1.2.0\n- 新增多模态生图/改图支持（`grok-imagine-image`、`grok-imagine-image-pro`，接入 `/v1/images/generations` 与 `/v1/images/edits`）。\n- 升级模型发现逻辑：拉取 `/v1/models` 文本模型的同时，对 `/v1/images/generations` 与 `/v1/videos/generations` 执行零消耗权限探活，自动暴露账号可用的多模态生图与 `grok-imagine-video-1.5` 视频模型。\n- 独立配置新增默认生图宽高比（`defaultImageAspectRatio`）与默认生图张数（`defaultImageCount`）。\n- 移除「使用说明」中冗余的 Device OAuth 指引卡片，登录入口统一收敛在「登录账号」页签。",
+      "recentChangelog": "## 1.3.1\n- 补齐标准多账号故障转移 `cooldownScope` 粒度声明：周额度耗尽返回 `cooldownScope: 'account'`，单模型 429 限流返回 `cooldownScope: 'model'`。\n\n## 1.3.0\n- 接入 `/v1/user` 与 `/v1/billing` 接口及 JWT 订阅等级解析，自动展示账号昵称、脱敏邮箱（支持点击查看完整邮箱）、订阅档位、账期重置日与可见模型数。\n- 设备授权登录（`deviceAuthPoll`）完成后自动同步账号资料与全量多模态模型目录，未自定义名称时自动使用账号昵称。",
       "stars": 0,
-      "updatedAt": "2027-01-01T07:55:00Z",
+      "updatedAt": "2027-01-01T08:07:12Z",
       "security": {
         "level": "pass",
         "findings": []
@@ -542,18 +542,18 @@
     {
       "id": "autodl",
       "name": "AutoDL 云算力",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "packageName": "@prismgate-community/prismgate-plugin-autodl",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "community",
       "kind": "git",
-      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#f4111eef50691f6c9cf7797fdb0dffa6ab32fe29",
+      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#ecb922f29672dcd632e127ab0e90bcdb2d1b39dc",
       "repository": "https://github.com/chinbor/prismgate-plugin-autodl",
       "fullName": "chinbor/prismgate-plugin-autodl",
       "defaultBranch": "main",
-      "commit": "f4111eef50691f6c9cf7797fdb0dffa6ab32fe29",
-      "bundleSha256": "7cf20d8f3ad5a6aa62305e3a0a752f8738e34778e8aa7b37fb6aaa9e9c395659",
+      "commit": "ecb922f29672dcd632e127ab0e90bcdb2d1b39dc",
+      "bundleSha256": "81ce7a9b772313445d898b2bbc94608ea4c8c81e661e989b09f9a8833eb36f3b",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -608,9 +608,9 @@
       "author": "chinbor",
       "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImF1dG9kbC1iZyIgeDE9IjQiIHkxPSI0IiB4Mj0iNDQiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYyOTY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMTY2OGRjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2YjZkNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXV0b2RsLWJvbHQiIHgxPSIxOCIgeTE9IjEyIiB4Mj0iMzIiIHkyPSIzNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2JhZTZmZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTEiIGZpbGw9InVybCgjYXV0b2RsLWJnKSIvPgogIDxyZWN0IHg9IjkuNSIgeT0iOS41IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI3IiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDxwYXRoIGQ9Ik0xNSAzM0wyMi42IDEzLjVDMjMuMSAxMi4yIDI0LjkgMTIuMiAyNS40IDEzLjVMMzMgMzMiIHN0cm9rZT0idXJsKCNhdXRvZGwtYm9sdCkiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTguNiAyNS44SDI5LjQiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0LjUiIGN5PSIxNC41IiByPSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPGNpcmNsZSBjeD0iMzMuNSIgY3k9IjE0LjUiIHI9IjIiIGZpbGw9IiM2N2U4ZjkiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjM0LjUiIHI9IjIiIGZpbGw9IiM3ZGQzZmMiLz4KPC9zdmc+",
-      "recentChangelog": "## [2.1.0] - 2027-01-01\n\n- 声明 11 项可视化配置，接入标准配置来源并保留旧版账号和配方覆盖。\n- 新增仅复用开机实例和仅直连 HTTP 模式。智能调度唤醒或创建实例前检查现金余额。\n- SSH 保留最近 8 KiB 错误输出，用脱敏根因提示缺失依赖、显存不足、权限、模型鉴权及连接错误。\n- SSH 推理默认使用国内 Hugging Face 镜像。支持自定义 HTTPS 域名或留空使用官方源。\n- 账户摘要增加在线和已关机实例的短 UUID、GPU 和时价，支持用唯一短 UUID 绑定实例。\n- 加入配置兼容、调度安全、SSH 诊断、镜像注入和 Windows 特殊路径回归测试。\n\n## [2.0.1] - 2026-12-31\n\n- 改用纯 `api-key` 登录，移除「一键网页登录」和浏览器权限。保留控制台快捷链接，使用开发者 Token 即可查询余额和调度实例。\n- 沿用已有 Token 和直连服务账号，保留历史网页记录但不再展示或使用。",
+      "recentChangelog": "## [2.2.0] - 2027-01-01\n\n- 接入 PrismGate 标准多账号池故障转移信号：余额低于 `minBalance`（`AUTODL_LOW_BALANCE`，冷却 5 分钟）、GPU 库存不足/售罄（`AUTODL_NO_STOCK`，冷却 2 分钟）及 API 限流（`AUTODL_RATE_LIMITED`，冷却 1 分钟）返回标准 `status: 429, retryable: true, cooldownScope: 'account'`，支持多 AutoDL 账号自动切换；已提交远程推理中断保持不可重试，防止重复计费。\n\n## [2.1.0] - 2027-01-01\n\n- 声明 11 项可视化配置，接入标准配置来源并保留旧版账号和配方覆盖。\n- 新增仅复用开机实例和仅直连 HTTP 模式。智能调度唤醒或创建实例前检查现金余额。\n- SSH 保留最近 8 KiB 错误输出，用脱敏根因提示缺失依赖、显存不足、权限、模型鉴权及连接错误。\n- SSH 推理默认使用国内 Hugging Face 镜像。支持自定义 HTTPS 域名或留空使用官方源。\n- 账户摘要增加在线和已关机实例的短 UUID、GPU 和时价，支持用唯一短 UUID 绑定实例。\n- 加入配置兼容、调度安全、SSH 诊断、镜像注入和 Windows 特殊路径回归测试。",
       "stars": 0,
-      "updatedAt": "2027-01-01T05:54:32Z",
+      "updatedAt": "2027-01-01T08:07:09Z",
       "security": {
         "level": "pass",
         "findings": []
