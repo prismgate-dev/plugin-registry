@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T01:56:59.482Z",
+  "generatedAt": "2027-01-01T05:54:51.161Z",
   "official": [
     {
       "id": "aistudio",
@@ -174,18 +174,18 @@
     {
       "id": "flow",
       "name": "Flow",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "packageName": "@prismgate/plugin-flow",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#9b0db472a289f1d2bf4e3dac11c1cebeb693c655",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-flow#0c33870adfe9c2e615c4efd5d827cc5511a659a7",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-flow",
       "fullName": "prismgate-dev/prismgate-plugin-flow",
       "defaultBranch": "main",
-      "commit": "9b0db472a289f1d2bf4e3dac11c1cebeb693c655",
-      "bundleSha256": "378f504ef1307fc1eb3c45c153c7f6e2107b646c3b2328fd2e4d1d397e4fd36e",
+      "commit": "0c33870adfe9c2e615c4efd5d827cc5511a659a7",
+      "bundleSha256": "8e45044c5bf53c62426f43b7c6fda8eb2b7b49f4b5c8bd349c17d4b37789336a",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -206,9 +206,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzQyODVmNCIgZD0iTTUgMzdRMTggNSA0MyA5TDM0IDIyUTIxIDIwIDE1IDM5WiIvPgogIDxwYXRoIGZpbGw9IiMxMmJiYTEiIGQ9Ik0xOCAzOVEyNiAyMiA0MyAyM0wzMyAzOFoiLz4KPC9zdmc+",
-      "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Google Flow 生成高质量图片与 Veo 3.1 视频，支持多参考图缓存复用及视频续写。",
+      "recentChangelog": "## [1.0.1] - 2027-01-01\n\n- 实时确认 Flow 积分为正后，将模型标记为 live，修复可用账号被拒绝调用（403）的问题。\n\n## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：支持使用 Google Flow 生成高质量图片与 Veo 3.1 视频，支持多参考图缓存复用及视频续写。",
       "stars": 0,
-      "updatedAt": "2026-12-31T06:19:29Z",
+      "updatedAt": "2027-01-01T05:45:27Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -388,18 +388,18 @@
     {
       "id": "muse",
       "name": "Muse",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "packageName": "@prismgate/plugin-muse",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#6b0140073a84335f52c39ae76947e3969a522ccf",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-muse#e1c071e56ac2d35e717964c4f310345d59a44bf2",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-muse",
       "fullName": "prismgate-dev/prismgate-plugin-muse",
       "defaultBranch": "main",
-      "commit": "6b0140073a84335f52c39ae76947e3969a522ccf",
-      "bundleSha256": "de30ad79521de35c726be851213e725d46a14779b03b97fe0aa6eda1a6d3da7c",
+      "commit": "e1c071e56ac2d35e717964c4f310345d59a44bf2",
+      "bundleSha256": "8febd50033c86c739f35bbe613555eed1ea2a6523ce974595a9383bcc68b1425",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -422,9 +422,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTUgMzRWMTRMMTkgMzAgMjggMTRWMzRNMzUgMTRWMzQiIHN0cm9rZT0iI2VlNjU1NSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+",
-      "recentChangelog": "## [1.0.3] - 2027-01-01\n\n- 在模型探测、用量刷新、消息发送及视频轮询中识别登录过期与人工验证，阻止异常会话继续重试。\n\n## [1.0.2] - 2026-12-31\n\n- 刷新账号时优先读取已打开的用量面板，缺少数据时在后台尝试加载 Muse 设置页。无法核实时保留空值。",
+      "recentChangelog": "## [1.0.4] - 2027-01-01\n\n- 被动探测未确认登录时，主动加载 Muse 页面并短暂等待账号控件，修复模型权限一直未知的问题。检测到登录失效或安全验证时仍立即中止。\n\n## [1.0.3] - 2027-01-01\n\n- 在模型探测、用量刷新、消息发送及视频轮询中识别登录过期与人工验证，阻止异常会话继续重试。",
       "stars": 0,
-      "updatedAt": "2026-12-31T17:11:18Z",
+      "updatedAt": "2027-01-01T05:45:36Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -440,18 +440,18 @@
     {
       "id": "vids",
       "name": "Vids",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "packageName": "@prismgate/plugin-vids",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#e79a877c6d0e16d23e2442aea459e134c5fb3ca8",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-vids#03c18667aa1eb5f24a24bafa299d768615b7ed3c",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-vids",
       "fullName": "prismgate-dev/prismgate-plugin-vids",
       "defaultBranch": "main",
-      "commit": "e79a877c6d0e16d23e2442aea459e134c5fb3ca8",
-      "bundleSha256": "9da61bfb51225044b616e95e76c19d6ccf990ae79363178d8cf7caec723585f6",
+      "commit": "03c18667aa1eb5f24a24bafa299d768615b7ed3c",
+      "bundleSha256": "dce58cf7616837fc469a17a6763fc35671d5614ca14a5e6cdaed890e8f76232f",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -475,9 +475,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iIzE3YWY4OSIvPgogIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMCAxNiAzMyAyNCAyMCAzMloiLz4KPC9zdmc+",
-      "recentChangelog": "## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：通过 Google Vids 文档编辑器上下文调用图片、视频、语音和音乐 4 项内置创作能力。",
+      "recentChangelog": "## [1.0.1] - 2027-01-01\n\n- 将实时确认有剩余配额的 Vids 模型标记为 live，修复可用账号被拒绝调用（403）的问题。\n\n## [1.0.0] - 2026-12-31\n\n### 新增\n- 初始独立仓库发布：通过 Google Vids 文档编辑器上下文调用图片、视频、语音和音乐 4 项内置创作能力。",
       "stars": 0,
-      "updatedAt": "2026-12-31T06:20:01Z",
+      "updatedAt": "2027-01-01T05:45:32Z",
       "security": {
         "level": "warn",
         "findings": [
@@ -501,18 +501,18 @@
     {
       "id": "autodl",
       "name": "AutoDL 云算力",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "packageName": "@prismgate-community/prismgate-plugin-autodl",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "community",
       "kind": "git",
-      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#1f2aed52a5c87910ad5b8b6322004b0aa4dec94c",
+      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#f4111eef50691f6c9cf7797fdb0dffa6ab32fe29",
       "repository": "https://github.com/chinbor/prismgate-plugin-autodl",
       "fullName": "chinbor/prismgate-plugin-autodl",
       "defaultBranch": "main",
-      "commit": "1f2aed52a5c87910ad5b8b6322004b0aa4dec94c",
-      "bundleSha256": "f6d56d6530871745ef4a829a9848406883cd9a3eca6ad79bc98b0dfe6c437e51",
+      "commit": "f4111eef50691f6c9cf7797fdb0dffa6ab32fe29",
+      "bundleSha256": "7cf20d8f3ad5a6aa62305e3a0a752f8738e34778e8aa7b37fb6aaa9e9c395659",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -542,7 +542,9 @@
           "www.autodl.com",
           "*.seetacloud.com",
           "*.autodl.com",
-          "*.autodl.pro"
+          "*.autodl.pro",
+          "huggingface.co",
+          "hf-mirror.com"
         ],
         "cli": [
           "ssh",
@@ -565,9 +567,9 @@
       "author": "chinbor",
       "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImF1dG9kbC1iZyIgeDE9IjQiIHkxPSI0IiB4Mj0iNDQiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYyOTY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMTY2OGRjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2YjZkNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXV0b2RsLWJvbHQiIHgxPSIxOCIgeTE9IjEyIiB4Mj0iMzIiIHkyPSIzNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2JhZTZmZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTEiIGZpbGw9InVybCgjYXV0b2RsLWJnKSIvPgogIDxyZWN0IHg9IjkuNSIgeT0iOS41IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI3IiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDxwYXRoIGQ9Ik0xNSAzM0wyMi42IDEzLjVDMjMuMSAxMi4yIDI0LjkgMTIuMiAyNS40IDEzLjVMMzMgMzMiIHN0cm9rZT0idXJsKCNhdXRvZGwtYm9sdCkiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTguNiAyNS44SDI5LjQiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0LjUiIGN5PSIxNC41IiByPSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPGNpcmNsZSBjeD0iMzMuNSIgY3k9IjE0LjUiIHI9IjIiIGZpbGw9IiM2N2U4ZjkiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjM0LjUiIHI9IjIiIGZpbGw9IiM3ZGQzZmMiLz4KPC9zdmc+",
-      "recentChangelog": "## [2.0.1] - 2026-12-31\n\n- 改用纯 `api-key` 登录，移除「一键网页登录」和浏览器权限。保留控制台快捷链接，使用开发者 Token 即可查询余额和调度实例。\n- 沿用已有 Token 和直连服务账号，保留历史网页记录但不再展示或使用。\n\n## [2.0.0] - 2026-12-31\n\n- 新增「全自动云端 GPU 算力与多模态创作引擎」。保留原有直连账号，默认地址启用开发者 OpenAPI 调度，网页会话独立用于控制台。\n- 六个图像、视频和口播配方迁移至 recipes.json，增加显存、优选 GPU、超时、镜像覆盖和样例提示词。\n- 支持查看余额、代金券和实例信息，优先复用热机、唤醒关机实例、按配置创建 Pro 实例，企业账号可显式选择弹性部署。\n- 加入按凭据串行租约、现金余额水位、空闲关机、失败回滚、断线关机助手和遗留租约检查。原本在线的实例保持在线。\n- 新增 SSH 推理、数据盘权重缓存和同步媒体回收。Node 零外部 npm 依赖，SSH 镜像依赖与 H3 适配接口见 README。",
+      "recentChangelog": "## [2.1.0] - 2027-01-01\n\n- 声明 11 项可视化配置，接入标准配置来源并保留旧版账号和配方覆盖。\n- 新增仅复用开机实例和仅直连 HTTP 模式。智能调度唤醒或创建实例前检查现金余额。\n- SSH 保留最近 8 KiB 错误输出，用脱敏根因提示缺失依赖、显存不足、权限、模型鉴权及连接错误。\n- SSH 推理默认使用国内 Hugging Face 镜像。支持自定义 HTTPS 域名或留空使用官方源。\n- 账户摘要增加在线和已关机实例的短 UUID、GPU 和时价，支持用唯一短 UUID 绑定实例。\n- 加入配置兼容、调度安全、SSH 诊断、镜像注入和 Windows 特殊路径回归测试。\n\n## [2.0.1] - 2026-12-31\n\n- 改用纯 `api-key` 登录，移除「一键网页登录」和浏览器权限。保留控制台快捷链接，使用开发者 Token 即可查询余额和调度实例。\n- 沿用已有 Token 和直连服务账号，保留历史网页记录但不再展示或使用。",
       "stars": 0,
-      "updatedAt": "2026-12-31T09:45:34Z",
+      "updatedAt": "2027-01-01T05:54:32Z",
       "security": {
         "level": "pass",
         "findings": []
