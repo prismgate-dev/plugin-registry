@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T07:34:16.578Z",
+  "generatedAt": "2027-01-01T07:50:40.278Z",
   "official": [
     {
       "id": "aistudio",
@@ -372,24 +372,25 @@
     {
       "id": "grok-build",
       "name": "Grok Build",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "packageName": "@prismgate/plugin-grok-build",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#f01bcdcfebd274ccd29e920dacda9bec5a020a33",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-grok-build#26853c0871f963ed2a0dc25fe9fb199552b6959b",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-grok-build",
       "fullName": "prismgate-dev/prismgate-plugin-grok-build",
       "defaultBranch": "main",
-      "commit": "f01bcdcfebd274ccd29e920dacda9bec5a020a33",
-      "bundleSha256": "a9783c9ecac015055e0ad29d594e7ce540de48258e35a770cd25e62b35b8b3b2",
+      "commit": "26853c0871f963ed2a0dc25fe9fb199552b6959b",
+      "bundleSha256": "07442842ad52d1e7c4f92fba7d9ea7bbe2976e8d7c9ba9ca520938f985c004d3",
       "files": [
         "CHANGELOG.md",
         "LICENSE.md",
         "README.md",
         "chat.mjs",
         "icon.svg",
+        "image.mjs",
         "index.mjs",
         "oauth.mjs",
         "package.json",
@@ -398,9 +399,10 @@
         "video.mjs"
       ],
       "family": "Grok",
-      "summary": "使用 Grok Build OAuth 订阅进行文本对话和 Imagine 1.5 视频生成，按账号实时发现模型。",
+      "summary": "使用 Grok Build OAuth 订阅进行文本对话、Imagine 生图/改图与 Imagine 1.5 视频生成，按账号实时发现可用模型。",
       "capabilities": [
         "text",
+        "image",
         "video"
       ],
       "accountDriver": "device-oauth",
@@ -416,9 +418,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzExMTgyNyIgZD0iTTkgM2g0Nmw2IDZ2NDZsLTYgNkg5bC02LTZWOXoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1ZWVhZDQiIHN0cm9rZS13aWR0aD0iNCIgZD0ibTE3IDIxIDExIDExLTExIDExbTE2IDBoMTUiLz4KICA8cGF0aCBmaWxsPSIjZmJiZjI0IiBkPSJNNDAgMTRoMTB2MTBoLTR2LTZoLTZ6Ii8+Cjwvc3ZnPg==",
-      "recentChangelog": "## 1.1.0\n\n- 接入 PrismGate 原生设备授权，浏览器确认后自动保存账号，支持等待、降频、过期和拒绝状态。\n- 保留手动导入凭证和已有账号，沿用多账号独立刷新与轮换存储。\n\n## 1.0.0\n\n- 支持 Grok Build Device OAuth 凭证导入、自动刷新和按账号保存轮换结果。\n- 逐账号发现已授予的文本及视频模型。HTTP 429 和已识别的周额度限制交由宿主切换候选账号。\n- 支持对话 JSON 和 SSE 格式，以及 Imagine 1.5 异步视频提交、查询和结果回收。",
+      "recentChangelog": "## 1.2.0\n- 新增多模态生图/改图支持（`grok-imagine-image`、`grok-imagine-image-pro`，接入 `/v1/images/generations` 与 `/v1/images/edits`）。\n- 升级模型发现逻辑：拉取 `/v1/models` 文本模型的同时，对 `/v1/images/generations` 与 `/v1/videos/generations` 执行零消耗权限探活，自动暴露账号可用的多模态生图与 `grok-imagine-video-1.5` 视频模型。\n- 独立配置新增默认生图宽高比（`defaultImageAspectRatio`）与默认生图张数（`defaultImageCount`）。\n- 移除「使用说明」中冗余的 Device OAuth 指引卡片，登录入口统一收敛在「登录账号」页签。\n\n## 1.1.0\n\n- 接入 PrismGate 原生设备授权，浏览器确认后自动保存账号，支持等待、降频、过期和拒绝状态。\n- 保留手动导入凭证和已有账号，沿用多账号独立刷新与轮换存储。",
       "stars": 0,
-      "updatedAt": "2027-01-01T07:27:02Z",
+      "updatedAt": "2027-01-01T07:50:22Z",
       "security": {
         "level": "pass",
         "findings": []
