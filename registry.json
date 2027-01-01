@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-01T09:14:43.040Z",
+  "generatedAt": "2027-01-01T09:23:14.820Z",
   "official": [
     {
       "id": "aistudio",
@@ -71,18 +71,18 @@
     {
       "id": "colab",
       "name": "Google Colab",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "packageName": "@prismgate/plugin-colab",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#b76fd8f2238dcd0c7d968a97173b0074327ad143",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-colab#b224b7412f5059220af573413592b1eb63a68780",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-colab",
       "fullName": "prismgate-dev/prismgate-plugin-colab",
       "defaultBranch": "main",
-      "commit": "b76fd8f2238dcd0c7d968a97173b0074327ad143",
-      "bundleSha256": "6bd3bc15152452d8aee7bd0fb44171db5a3c36f7364f15b2ab36a6fa4407ae5a",
+      "commit": "b224b7412f5059220af573413592b1eb63a68780",
+      "bundleSha256": "bb79221119da2dde437c9e1ad94166af0a32dae58f824883c201534879a5ea4f",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -145,9 +145,9 @@
       "author": "prismgate-dev",
       "avatarUrl": "https://avatars.githubusercontent.com/u/375602196?v=4",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIyIDE3YTggOCAwIDEgMCAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZTg3MTBhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2IDE3YTggOCAwIDEgMSAwIDE0Ii8+CiAgPHBhdGggc3Ryb2tlPSIjZjlhYjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTIwIDE3bDggMTQiLz4KICA8cGF0aCBzdHJva2U9IiNlODcxMGEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMjggMTdsLTggMTQiLz4KPC9zdmc+",
-      "recentChangelog": "## 1.1.1\n- 修复 Colab T4（Turing 架构无原生 BF16）运行 `qwen3-tts` 时 `float16` 采样溢出触发 `CUDA error: device-side assert triggered` 的问题，改为 `torch.float32`（0.6B 权重约 2.4GB，T4 16GB 稳定零溢出）。\n\n## 1.1.0\n\n- 对外仅使用原子模型 ID `whisper-large-v3-turbo`、`qwen3-tts`、`realesrgan-x2plus`。语音默认用 Vivian 合成，提供 `ref_audio` 后切换至声音克隆。\n\n- 网关仅保留 CPU Whisper large-v3-turbo 字幕、新增的 T4 Qwen3-TTS 声音克隆和 RealESRGAN 2× 超分。旧配方 ID 不再接受请求。\n- 移除自动生成测试素材和占位产物。缺失输入、推理异常和无效输出均返回错误。\n- 计算资源分配遇到 429/503 时按账号冷却 120 秒。保留会话配置与网页 A100 引导。",
+      "recentChangelog": "## 1.1.2\n- 修复 Colab Python 3.13 + PyAV 在 `faster-whisper` 中直接从 `io.BytesIO` 解码音频报错的问题，改为写入临时文件传路径并在完成后自动清理。\n\n## 1.1.1\n- 修复 Colab T4（Turing 架构无原生 BF16）运行 `qwen3-tts` 时 `float16` 采样溢出触发 `CUDA error: device-side assert triggered` 的问题，改为 `torch.float32`（0.6B 权重约 2.4GB，T4 16GB 稳定零溢出）。",
       "stars": 0,
-      "updatedAt": "2027-01-01T09:14:28Z",
+      "updatedAt": "2027-01-01T09:22:59Z",
       "security": {
         "level": "pass",
         "findings": []
