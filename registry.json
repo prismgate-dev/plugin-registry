@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-02T08:24:16.924Z",
+  "generatedAt": "2027-01-02T08:43:15.971Z",
   "official": [
     {
       "id": "aistudio",
@@ -240,14 +240,14 @@
           {
             "severity": "medium",
             "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"flow.google.com\" is not declared in permissions.network"
+            "file": "google-web.mjs",
+            "message": "Hardcoded HTTPS host \"accounts.google.com\" is not declared in permissions.network"
           },
           {
             "severity": "medium",
             "code": "UNDECLARED_NETWORK_HOST",
-            "file": "google-web.mjs",
-            "message": "Hardcoded HTTPS host \"accounts.google.com\" is not declared in permissions.network"
+            "file": "index.mjs",
+            "message": "Hardcoded HTTPS host \"flow.google.com\" is not declared in permissions.network"
           }
         ]
       }
@@ -330,18 +330,18 @@
     {
       "id": "gemini",
       "name": "Gemini",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "packageName": "@prismgate/plugin-gemini",
       "pluginType": "provider",
       "pluginKind": "provider",
       "tier": "official",
       "kind": "git",
-      "spec": "https://github.com/prismgate-dev/prismgate-plugin-gemini#be894cfa0f5fb058cb31156f794a0ede79017532",
+      "spec": "https://github.com/prismgate-dev/prismgate-plugin-gemini#e345d157e31dc995c3e58a433222a745a8da3eed",
       "repository": "https://github.com/prismgate-dev/prismgate-plugin-gemini",
       "fullName": "prismgate-dev/prismgate-plugin-gemini",
       "defaultBranch": "main",
-      "commit": "be894cfa0f5fb058cb31156f794a0ede79017532",
-      "bundleSha256": "4bb3c5449e45ebcac7c80e1873519727eca7d941eae0ae9808a09619fdb8fc04",
+      "commit": "e345d157e31dc995c3e58a433222a745a8da3eed",
+      "bundleSha256": "a3e90cfe9e4bec9439ba00500752c0fa7b7819e09437fcec99e6697cd713f37e",
       "files": [
         "CHANGELOG.md",
         "README.md",
@@ -380,21 +380,21 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdlbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmYTc2NjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM1Mzc0ZjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRiZGFmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBmaWxsPSJ1cmwoI2dlbSkiIGQ9Ik0yNCAyUTI3IDIxIDQ2IDI0IDI3IDI3IDI0IDQ2IDIxIDI3IDIgMjQgMjEgMjEgMjQgMiIvPgo8L3N2Zz4=",
       "recentChangelog": "## 1.1.1\n\n- 清单声明 `mediaHosts`、`accountPrompt` 与 `identityMissingHint`，供宿主鉴权预览与 Google 登录引导使用。\n\n## 1.1.0\n\n- 配置读取优先使用 `ctx.config.get()`，并兼容旧的 `ctx.store`。\n- 保留原有模型与故障转移测试。",
       "stars": 0,
-      "updatedAt": "2027-01-02T08:20:44Z",
+      "updatedAt": "2027-01-02T08:42:03Z",
       "security": {
         "level": "warn",
         "findings": [
           {
             "severity": "medium",
             "code": "UNDECLARED_NETWORK_HOST",
-            "file": "google-web.mjs",
-            "message": "Hardcoded HTTPS host \"accounts.google.com\" is not declared in permissions.network"
+            "file": "index.mjs",
+            "message": "Hardcoded HTTPS host \"gemini.google.com\" is not declared in permissions.network"
           },
           {
             "severity": "medium",
             "code": "UNDECLARED_NETWORK_HOST",
-            "file": "index.mjs",
-            "message": "Hardcoded HTTPS host \"gemini.google.com\" is not declared in permissions.network"
+            "file": "google-web.mjs",
+            "message": "Hardcoded HTTPS host \"accounts.google.com\" is not declared in permissions.network"
           }
         ]
       }
