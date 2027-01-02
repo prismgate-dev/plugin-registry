@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "keyId": "prismgate-official-2026",
-  "generatedAt": "2027-01-02T08:43:15.971Z",
+  "generatedAt": "2027-01-02T08:55:48.768Z",
   "official": [
     {
       "id": "aistudio",
@@ -656,6 +656,144 @@
   ],
   "community": [
     {
+      "id": "autodl",
+      "name": "AutoDL 云算力",
+      "version": "3.1.0",
+      "packageName": "@prismgate-community/prismgate-plugin-autodl",
+      "pluginType": "provider",
+      "pluginKind": "provider",
+      "tier": "community",
+      "kind": "git",
+      "spec": "https://github.com/chinbor/prismgate-plugin-autodl#09db23aa6faab337f86d39e34bbfd0bd57d46b9c",
+      "repository": "https://github.com/chinbor/prismgate-plugin-autodl",
+      "fullName": "chinbor/prismgate-plugin-autodl",
+      "defaultBranch": "main",
+      "commit": "09db23aa6faab337f86d39e34bbfd0bd57d46b9c",
+      "bundleSha256": "c54bff7c893c1d69b3db2719d980706ad89f95575e7745f9b625f833b6953058",
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "autodl-api.mjs",
+        "comfy-workflows.mjs",
+        "comfyui.mjs",
+        "env-check.mjs",
+        "guardian.mjs",
+        "icon.svg",
+        "index.mjs",
+        "inference.mjs",
+        "package.json",
+        "prism-plugin.json",
+        "provision.mjs",
+        "recipes.json",
+        "runner.mjs",
+        "ssh-askpass.mjs",
+        "templates.json",
+        "templates.mjs"
+      ],
+      "codePlugin": true,
+      "family": "AutoDL",
+      "summary": "用 AutoDL.art 实例按模板调度 RTX 5090，登录 0 费用，首次调用按模板自动准备实例、初始化工作流并探测真实可用模型。",
+      "capabilities": [
+        "image",
+        "video"
+      ],
+      "accountDriver": "api-key",
+      "license": "MIT",
+      "riskNote": "唤醒及新建会计费，关机后存储仍可能收费",
+      "minHostVersion": "3.0.0-beta.2",
+      "accountPrompt": {
+        "title": "添加 AutoDL 账号",
+        "labelField": {
+          "label": "账号昵称",
+          "placeholder": "如 cathy、主力 5090 号"
+        },
+        "secretField": {
+          "label": "开发者 Token",
+          "placeholder": "控制台 → 设置 → 开发者 Token"
+        },
+        "hideBaseUrl": true,
+        "extraFields": [
+          {
+            "key": "templateId",
+            "label": "算力与工作流模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "short-drama-5090",
+                "label": "RTX 5090 短剧四合一（H3 / Qwen / Wan2.2）",
+                "description": "RTX 5090 32GB · MiniMax H3 图生视频/口型、Qwen-Image-Edit 2511、Wan2.2 I2V"
+              }
+            ],
+            "default": "short-drama-5090",
+            "description": "登录本身 0 费用，不自动建机；首次真正调用生成时按所选模板自动准备实例与模型。"
+          },
+          {
+            "key": "instanceUuid",
+            "label": "已有实例 ID（可选）",
+            "type": "string",
+            "placeholder": "留空则首次调用时自动复用匹配实例或按模板建机",
+            "description": "如已有现成实例，可填完整 UUID 或 8 位短 ID 固定绑定",
+            "optional": true
+          }
+        ]
+      },
+      "creditsDisplay": {
+        "label": "余额",
+        "unit": "元",
+        "currency": "¥"
+      },
+      "identityMissingHint": "未识别当前 AutoDL 账号",
+      "permissions": {
+        "network": [
+          "www.autodl.art",
+          "autodl.art",
+          "*.autodl.com",
+          "*.seetacloud.com",
+          "*.autodl.pro"
+        ],
+        "cli": [
+          "ssh",
+          "node"
+        ],
+        "browser": false,
+        "filesystem": "plugin-data"
+      },
+      "prerequisites": [
+        {
+          "kind": "cli",
+          "name": "ssh",
+          "label": "OpenSSH 客户端",
+          "hint": "必需：用于经 SSH 隧道访问实例 ComfyUI（6006 端口）及执行幂等初始化脚本。Windows 可在「设置 → 可选功能」安装 OpenSSH 客户端。",
+          "command": "ssh -V",
+          "optional": false,
+          "versionArgs": [
+            "-V"
+          ]
+        },
+        {
+          "kind": "cli",
+          "name": "node",
+          "label": "Node.js（可选）",
+          "hint": "可选：PrismGate 内置运行时已可直接驱动断线关机守护；仅在外部命令行独立调试时需要全局 Node.js。",
+          "command": "node -v",
+          "optional": true,
+          "versionArgs": [
+            "-v"
+          ]
+        }
+      ],
+      "author": "chinbor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/35005731?v=4",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImF1dG9kbC1iZyIgeDE9IjQiIHkxPSI0IiB4Mj0iNDQiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYyOTY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMTY2OGRjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2YjZkNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXV0b2RsLWJvbHQiIHgxPSIxOCIgeTE9IjEyIiB4Mj0iMzIiIHkyPSIzNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2JhZTZmZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQyIiByeD0iMTEiIGZpbGw9InVybCgjYXV0b2RsLWJnKSIvPgogIDxyZWN0IHg9IjkuNSIgeT0iOS41IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI3IiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDxwYXRoIGQ9Ik0xNSAzM0wyMi42IDEzLjVDMjMuMSAxMi4yIDI0LjkgMTIuMiAyNS40IDEzLjVMMzMgMzMiIHN0cm9rZT0idXJsKCNhdXRvZGwtYm9sdCkiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTguNiAyNS44SDI5LjQiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0LjUiIGN5PSIxNC41IiByPSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPGNpcmNsZSBjeD0iMzMuNSIgY3k9IjE0LjUiIHI9IjIiIGZpbGw9IiM2N2U4ZjkiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjM0LjUiIHI9IjIiIGZpbGw9IiM3ZGQzZmMiLz4KPC9zdmc+",
+      "recentChangelog": "## [3.1.0] - 2027-01-02\n\n- 引入声明式运行模板注册表 `templates.json`（首个默认模板 `short-drama-5090`），将机型规格、镜像来源策略、幂等增量初始化脚本与暴露模型收敛为模板配置。\n- 登录表单改为通用 `accountPrompt`（隐藏冗余地址，仅填昵称、开发者 Token、运行模板下拉与可选已有实例 ID），且**登录阶段严格 0 费用只读**，不再在添加账号时提前建机或开机。\n- 首次真正调用生成时按模板按需初始化，并内置三级镜像解析策略：\n  1. 自有社区应用镜像（`image.applicationUuid`）优先——后续填入自有应用 UUID 后无需改代码即可自动切换并跳过增量脚本；\n  2. 账号已持有的私有镜像快通道（若接口不支持自动平滑降级）；\n  3. 公开社区应用底座（`spcwDDc6XW`）+ 内置幂等 SSH 增量初始化脚本（`provision.mjs`），任意新账号即刻可用。\n- 新增 ComfyUI `/object_info` 真实模型能力发现与持久化缓存：开机时自动校验每个模板模型所需的全部 ComfyUI 节点，缺失节点时提前给出明确诊断，并在模型目录中按实测可用集合暴露模型。\n- 保护用户原本手动保持开机的实例不被插件误关，仅对插件自己唤醒或新建的实例托管空闲关机与断线守护。\n\n## [3.0.0] - 2027-01-02\n\n- 改接 AutoDL.art 应用 API（`https://www.autodl.art`，`/api/v1/adl_dev/dev/instance/pro/*`），实例内 ComfyUI 改为端口 6006，最低宿主版本声明提升至 `3.0.0-beta.2`。\n- 解决社区镜像发布前的可用性：在 `APPLICATION.uuid` 为空时，登录与执行优先复用当前账号已有的 RTX 5090 实例；无已有实例时支持检测并回退至私有镜像 `image-a8830fafba`（`short-drama-5090-v2`）；保留 `APPLICATION.uuid` 字段供社区发布通过后无痛切换。\n- 彻底对齐 `short-drama-5090-h3-qwen-wan` 定稿的四条 5090 生产工作流与输出解析：\n  - `minimax-h3`（`video`）：INT8，25 步，`res_multistep`/`simple`，H3SigmaRefiner（+2 步，0.65→0，cosine），5 秒，864×480，24 fps，含 VRAM/RAM 清理。\n  - `minimax-h3-ref2va`（`video`）：`DenoMiniMaxH3ReferenceToVideo` + `ZealmanH3LoadImageToRefImages` + `VHS_LoadAudioUpload` + 4-step Turbo LoRA（0.75），`euler`/`beta`/8 步 + H3SigmaRefiner，5 秒，768×1344，24 fps，`VHS_VideoCombine` 合成原参考音频并优先下载 `-audio.mp4`。\n  - `qwen-image-edit`（`image`）：Qwen-Image-Edit 2511 fp8mixed + Lightning 4 步 LoRA + F2P LoRA（0.25）+ `CFGNorm` + `TextEncodeQwenImageEditPlus`（`image1`），4 步，CFG 1，`euler_ancestral`/`simple`，默认按原图比例最长边 1536。\n  - `wan2.2-i2v`（`video`）：`WanVideoWrapper` 高/低噪 14B fp8 双段采样（0→4 / 4→8）+ Lightx2v Distill LoRA（3.0/1.0），`unipc`/shift 8/8 步，5 秒（121 帧），24 fps，默认按原图比例最长边 1024，`VHS_VideoCombine` 输出 MP4。\n- 补齐 PrismGate 3.0.0-beta.2 异步保活与重启恢复：首次 `202` 响应返回顶层 `keepAliveMs`（轮询不续租），持久化最小可恢复状态（不含凭据、提示词或媒体）；进程重启后自动刷新实例连接信息继续轮询，原实例已关机或提交结果不明时返回 `state: \"unknown\"` 与 `retryable: false`，严禁重提或换号。\n- 配置面板仅保留 `idleAutoStopSec` 与 `minBalance`；故障转移仅在任务受理前对低余额、无库存、限流及明确权限拒绝返回宿主 `failoverError`。",
+      "stars": 0,
+      "updatedAt": "2027-01-02T08:19:51Z",
+      "security": {
+        "level": "pass",
+        "findings": []
+      }
+    },
+    {
       "id": "quota-radar",
       "name": "Quota Radar",
       "version": "1.0.0",
@@ -888,7 +1026,7 @@
   "blocked": [],
   "stats": {
     "officialCount": 9,
-    "communityCount": 3,
+    "communityCount": 4,
     "blockedCount": 0
   }
 }
