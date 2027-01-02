@@ -190,7 +190,33 @@ const SYSTEM_EVENTS = Object.freeze([
   'account.changed', 'quota.changed', 'task.started', 'task.finished', 'task.failed', 'theme.changed', 'plugin.lifecycle',
 ]);
 const DEPENDENCY_FIELDS = ['provides', 'requires', 'optionalDependencies'];
-const ACCOUNT_PROMPT_KEYS = ['title', 'identifierLabel', 'identifierPlaceholder', 'syncLabel'];
+const ACCOUNT_PROMPT_KEYS = [
+  'title',
+  'identifierLabel',
+  'identifierPlaceholder',
+  'syncLabel',
+  'labelField',
+  'secretField',
+  'hideBaseUrl',
+  'extraFields',
+];
+const ACCOUNT_PROMPT_FIELD_KEYS = ['label', 'placeholder'];
+const ACCOUNT_PROMPT_EXTRA_TYPES = ['string', 'password', 'number', 'boolean', 'select', 'textarea'];
+const ACCOUNT_PROMPT_EXTRA_KEYS = [
+  'key',
+  'label',
+  'type',
+  'default',
+  'options',
+  'min',
+  'max',
+  'step',
+  'placeholder',
+  'description',
+  'optional',
+];
+const ACCOUNT_PROMPT_OPTION_KEYS = ['value', 'label', 'description'];
+const ACCOUNT_META_KEY = /^[a-zA-Z][a-zA-Z0-9_-]{0,31}$/;
 const CREDITS_DISPLAY_KEYS = ['label', 'unit', 'currency'];
 
 function optionalText(value, field, max) {
@@ -268,16 +294,133 @@ function validateContributions(value) {
   return value;
 }
 
+function validateAccountPromptField(raw, field) {
+  if (raw === undefined) return undefined;
+  if (!isPlainObject(raw) || Object.keys(raw).some((k) => !ACCOUNT_PROMPT_FIELD_KEYS.includes(k))) {
+    throw new Error('Invalid accountPrompt.' + field + ' declaration');
+  }
+  const out = {};
+  const label = optionalText(raw.label, 'accountPrompt.' + field + '.label', 64);
+  const placeholder = optionalText(raw.placeholder, 'accountPrompt.' + field + '.placeholder', 120);
+  if (label) out.label = label;
+  if (placeholder) out.placeholder = placeholder;
+  return Object.keys(out).length ? out : undefined;
+}
+
+function validateAccountPromptExtraFields(raw) {
+  if (raw === undefined) return undefined;
+  if (!Array.isArray(raw) || raw.length > 6) throw new Error('Invalid accountPrompt.extraFields declaration');
+  const out = raw.map((item) => {
+    if (!isPlainObject(item) || Object.keys(item).some((k) => !ACCOUNT_PROMPT_EXTRA_KEYS.includes(k))) {
+      throw new Error('Invalid accountPrompt.extraFields entry');
+    }
+    const key = optionalText(item.key, 'accountPrompt.extraFields.key', 32);
+    if (!key || !ACCOUNT_META_KEY.test(key)) throw new Error('Invalid accountPrompt.extraFields.key');
+    const label = optionalText(item.label, 'accountPrompt.extraFields.label', 64);
+    if (!label) throw new Error('Invalid accountPrompt.extraFields.label');
+    const entry = { key, label };
+    let fieldType = 'string';
+    if (item.type !== undefined) {
+      if (!ACCOUNT_PROMPT_EXTRA_TYPES.includes(item.type)) {
+        throw new Error('Invalid accountPrompt.extraFields.type');
+      }
+      fieldType = item.type;
+      entry.type = item.type;
+    }
+    if (fieldType === 'select') {
+      if (!Array.isArray(item.options) || !item.options.length || item.options.length > 20) {
+        throw new Error('Invalid accountPrompt.extraFields.options');
+      }
+      const options = item.options.map((opt) => {
+        if (!isPlainObject(opt) || Object.keys(opt).some((k) => !ACCOUNT_PROMPT_OPTION_KEYS.includes(k))) {
+          throw new Error('Invalid accountPrompt.extraFields.options entry');
+        }
+        const value = optionalText(opt.value, 'accountPrompt.extraFields.options.value', 64);
+        const optLabel = optionalText(opt.label, 'accountPrompt.extraFields.options.label', 64);
+        if (!value || !optLabel) throw new Error('Invalid accountPrompt.extraFields.options value/label');
+        const normalized = { value, label: optLabel };
+        const optDesc = optionalText(opt.description, 'accountPrompt.extraFields.options.description', 160);
+        if (optDesc) normalized.description = optDesc;
+        return normalized;
+      });
+      if (new Set(options.map((opt) => opt.value)).size !== options.length) {
+        throw new Error('Duplicate accountPrompt.extraFields.options.value');
+      }
+      entry.options = options;
+    } else if (item.options !== undefined) {
+      throw new Error('accountPrompt.extraFields.options is only allowed for select');
+    }
+    for (const numKey of ['min', 'max', 'step']) {
+      if (item[numKey] !== undefined) {
+        if (fieldType !== 'number' || typeof item[numKey] !== 'number' || !Number.isFinite(item[numKey])) {
+          throw new Error('Invalid accountPrompt.extraFields.' + numKey);
+        }
+        entry[numKey] = item[numKey];
+      }
+    }
+    if (entry.min !== undefined && entry.max !== undefined && entry.min > entry.max) {
+      throw new Error('Invalid accountPrompt.extraFields min/max');
+    }
+    if (entry.step !== undefined && entry.step <= 0) {
+      throw new Error('Invalid accountPrompt.extraFields.step');
+    }
+    if (item.default !== undefined) {
+      const def = optionalText(item.default, 'accountPrompt.extraFields.default', 128);
+      if (!def) throw new Error('Invalid accountPrompt.extraFields.default');
+      if (fieldType === 'select' && !entry.options.some((opt) => opt.value === def)) {
+        throw new Error('accountPrompt.extraFields.default must match options');
+      }
+      if (fieldType === 'boolean' && def !== 'true' && def !== 'false') {
+        throw new Error('Invalid boolean accountPrompt.extraFields.default');
+      }
+      if (fieldType === 'number') {
+        const parsed = Number(def);
+        if (
+          !Number.isFinite(parsed) ||
+          (entry.min !== undefined && parsed < entry.min) ||
+          (entry.max !== undefined && parsed > entry.max)
+        ) {
+          throw new Error('Invalid number accountPrompt.extraFields.default');
+        }
+      }
+      entry.default = def;
+    }
+    const placeholder = optionalText(item.placeholder, 'accountPrompt.extraFields.placeholder', 120);
+    if (placeholder) entry.placeholder = placeholder;
+    const description = optionalText(item.description, 'accountPrompt.extraFields.description', 200);
+    if (description) entry.description = description;
+    if (item.optional !== undefined) {
+      if (typeof item.optional !== 'boolean') throw new Error('Invalid accountPrompt.extraFields.optional');
+      entry.optional = item.optional;
+    }
+    return entry;
+  });
+  if (new Set(out.map((item) => item.key)).size !== out.length) {
+    throw new Error('Duplicate accountPrompt.extraFields.key');
+  }
+  return out;
+}
+
 function validateAccountPrompt(raw) {
   if (raw === undefined) return undefined;
   if (!isPlainObject(raw) || Object.keys(raw).some((k) => !ACCOUNT_PROMPT_KEYS.includes(k))) {
     throw new Error('Invalid accountPrompt declaration');
   }
   const out = {};
-  for (const key of ACCOUNT_PROMPT_KEYS) {
+  for (const key of ['title', 'identifierLabel', 'identifierPlaceholder', 'syncLabel']) {
     const value = optionalText(raw[key], 'accountPrompt.' + key, key === 'identifierPlaceholder' ? 120 : 64);
     if (value) out[key] = value;
   }
+  const labelField = validateAccountPromptField(raw.labelField, 'labelField');
+  if (labelField) out.labelField = labelField;
+  const secretField = validateAccountPromptField(raw.secretField, 'secretField');
+  if (secretField) out.secretField = secretField;
+  if (raw.hideBaseUrl !== undefined) {
+    if (typeof raw.hideBaseUrl !== 'boolean') throw new Error('Invalid accountPrompt.hideBaseUrl');
+    out.hideBaseUrl = raw.hideBaseUrl;
+  }
+  const extraFields = validateAccountPromptExtraFields(raw.extraFields);
+  if (extraFields) out.extraFields = extraFields;
   return Object.keys(out).length ? out : undefined;
 }
 

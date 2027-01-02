@@ -152,3 +152,41 @@ test('命令关键词规则与客户端 SDK 一致', () => {
   assert.throws(check(['x'.repeat(33)]), /keywords/);
   assert.throws(check([' ']), /keywords/);
 });
+
+test('accountPrompt 完整支持 labelField、secretField、hideBaseUrl 与 6 种 extraFields 原语', () => {
+  const fields = extractCatalogManifestFields({
+    accountPrompt: {
+      title: '添加云端账号',
+      labelField: { label: '账号备注', placeholder: '主账号' },
+      secretField: { label: 'API Token', placeholder: '粘贴 Token' },
+      hideBaseUrl: true,
+      extraFields: [
+        {
+          key: 'region',
+          label: '区域',
+          type: 'select',
+          default: 'beijing',
+          options: [
+            { value: 'beijing', label: '北京', description: '华北区' },
+            { value: 'shanghai', label: '上海' },
+          ],
+        },
+        { key: 'timeout', label: '超时', type: 'number', min: 10, max: 300, step: 10, default: '60' },
+        { key: 'autoStop', label: '自动关机', type: 'boolean', default: 'true', optional: true },
+        { key: 'note', label: '备注', type: 'textarea', optional: true },
+      ],
+    },
+  });
+  assert.equal(fields.accountPrompt.hideBaseUrl, true);
+  assert.equal(fields.accountPrompt.extraFields.length, 4);
+  assert.equal(fields.accountPrompt.extraFields[0].options[0].value, 'beijing');
+  assert.throws(
+    () =>
+      extractCatalogManifestFields({
+        accountPrompt: {
+          extraFields: [{ key: 'x', label: 'X', type: 'select', options: [{ value: 'a', label: 'A' }], default: 'b' }],
+        },
+      }),
+    /must match options/,
+  );
+});
